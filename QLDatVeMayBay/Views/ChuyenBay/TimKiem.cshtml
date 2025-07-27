@@ -1,0 +1,115 @@
+﻿
+@model QLDatVeMayBay.Models.TimKiemChuyenBay
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Tìm kiếm chuyến bay";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<div class="container mt-5">
+    <div class="bg-light p-5 rounded shadow-sm">
+        <h3 class="fw-bold text-primary mb-4">Tìm kiếm chuyến bay</h3>
+
+        <form asp-action="TimKiem" method="post">
+            <div class="row mb-3">
+                <div class="col-md-3">
+                    <label>Loại vé</label><br />
+                    <input type="radio" name="LoaiVe" value="MotChieu" checked /> Một chiều
+                    <input type="radio" name="LoaiVe" value="KhuHoi" class="ms-3" /> Khứ hồi
+                </div>
+                <div class="col-md-3">
+                    <label>Hạng ghế</label>
+                    <select name="HangGhe" class="form-select">
+                        <option>Phổ thông</option>
+                        <option>Thương gia</option>
+                        <option>Hạng nhất</option>
+                    </select>
+                </div>
+                
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label>Từ (Sân bay đi)</label>
+                    @Html.DropDownListFor(m => m.SanBayDi, (SelectList)ViewBag.SanBayDi, "Chọn sân bay đi", new { @class = "form-select" })
+                </div>
+                <div class="col-md-4">
+                    <label>Đến (Sân bay đến)</label>
+                    @Html.DropDownListFor(m => m.SanBayDen, (SelectList)ViewBag.SanBayDen, "Chọn sân bay đến", new { @class = "form-select" })
+                </div>
+                <div class="col-md-4">
+                    <label>Ngày đi</label>
+                    @Html.TextBoxFor(m => m.NgayDi, "{0:yyyy-MM-dd}", new { @type = "date", @class = "form-control" })
+                </div>
+            </div>
+
+            <div class="text-end">
+                <button type="submit" class="btn btn-primary">Tìm kiếm chuyến bay</button>
+            </div>
+        </form>
+
+        @if (ViewBag.KetQua != null && ViewBag.KetQua.Count > 0)
+        {
+
+            <div class="container my-4">
+                <h2 class="text-center mb-4">✈️ Kết quả chuyến bay </h2>
+
+                <table class="table table-bordered table-hover shadow rounded">
+                    <thead class="table-primary text-center">
+                        <tr>
+                            <th>Hãng Hàng Không</th>
+                            <th>Loại máy bay</th>
+                            <th>Sân bay đi</th>
+                            <th>Sân bay đến</th>
+                            <th>Giờ cất cánh</th>
+                            <th>Giờ hạ cánh</th>
+                            <th>Giá vé</th>
+                            <th>Tình trạng</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var cb in ViewBag.KetQua)
+                        {
+                            <tr class="align-middle text-center">
+                                <td>@cb.MayBay?.TenHangHK</td>
+                                <td>@cb.MayBay?.LoaiMayBay?.MoTa</td>
+                                <td>@cb.SanBayDiInfo?.TenSanBay</td>
+                                <td>@cb.SanBayDenInfo?.TenSanBay</td>
+                                <td>@cb.GioCatCanh.ToString("HH:mm dd/MM/yyyy")</td>
+                                <td>@cb.GioHaCanh.ToString("HH:mm dd/MM/yyyy")</td>
+                                <td>@cb.GiaVe.ToString("N0") VND</td>
+                                <td>
+                                    @if (cb.TinhTrang == "Đang mở bán")
+                                    {
+                                        <span class="badge bg-success">Đang mở bán</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">@cb.TinhTrang</span>
+                                    }
+                                </td>
+                                <td>
+                                    <a asp-controller="DatVe" asp-action="ChonGhe" asp-route-idChuyenBay="@cb.IDChuyenBay" class="btn btn-success">Chọn</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+           
+        }
+        else if (ViewBag.KetQua != null)
+        {
+            <div class="mt-4 alert alert-warning">Không tìm thấy chuyến bay phù hợp.</div>
+        }
+    </div>
+
+</div>
+@if (!string.IsNullOrEmpty(ViewBag.Loi))
+{
+    <div class="alert alert-danger">@ViewBag.Loi</div>
+}
