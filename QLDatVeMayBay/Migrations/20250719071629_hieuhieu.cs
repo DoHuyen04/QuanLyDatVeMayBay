@@ -76,8 +76,7 @@ namespace QLDatVeMayBay.Migrations
                     IDMayBay = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     TenHangHK = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
-                    LoaiMayBayId = table.Column<int>(type: "int", nullable: false),
-                    LoaiMayBayId1 = table.Column<int>(type: "int", nullable: true)
+                    LoaiMayBayId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -88,11 +87,6 @@ namespace QLDatVeMayBay.Migrations
                         principalTable: "LoaiMayBay",
                         principalColumn: "LoaiMayBayId",
                         onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_MayBay_LoaiMayBay_LoaiMayBayId1",
-                        column: x => x.LoaiMayBayId1,
-                        principalTable: "LoaiMayBay",
-                        principalColumn: "LoaiMayBayId");
                 });
 
             migrationBuilder.CreateTable(
@@ -190,8 +184,7 @@ namespace QLDatVeMayBay.Migrations
                     ThoiGianDat = table.Column<DateTime>(type: "datetime2", nullable: false),
                     TrangThaiVe = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
                     HangGhe = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    LoaiVe = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    NguoiDungIDNguoiDung = table.Column<int>(type: "int", nullable: true)
+                    LoaiVe = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -207,18 +200,13 @@ namespace QLDatVeMayBay.Migrations
                         column: x => x.IDGhe,
                         principalTable: "GheNgoi",
                         principalColumn: "IDGhe",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_VeMayBay_NguoiDung_IDNguoiDung",
                         column: x => x.IDNguoiDung,
                         principalTable: "NguoiDung",
                         principalColumn: "IDNguoiDung",
                         onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_VeMayBay_NguoiDung_NguoiDungIDNguoiDung",
-                        column: x => x.NguoiDungIDNguoiDung,
-                        principalTable: "NguoiDung",
-                        principalColumn: "IDNguoiDung");
                 });
 
             migrationBuilder.CreateTable(
@@ -270,11 +258,6 @@ namespace QLDatVeMayBay.Migrations
                 column: "LoaiMayBayId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_MayBay_LoaiMayBayId1",
-                table: "MayBay",
-                column: "LoaiMayBayId1");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_NguoiDung_TenDangNhap",
                 table: "NguoiDung",
                 column: "TenDangNhap",
@@ -299,11 +282,6 @@ namespace QLDatVeMayBay.Migrations
                 name: "IX_VeMayBay_IDNguoiDung",
                 table: "VeMayBay",
                 column: "IDNguoiDung");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_VeMayBay_NguoiDungIDNguoiDung",
-                table: "VeMayBay",
-                column: "NguoiDungIDNguoiDung");
         }
 
         /// <inheritdoc />

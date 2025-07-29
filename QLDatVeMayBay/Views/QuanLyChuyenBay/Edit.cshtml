@@ -17,100 +17,119 @@
     </div>
 }
 
-<form asp-action="Edit" method="post" class="row g-3">
+<form asp-action="Edit" method="post" class="row g-4">
     @Html.HiddenFor(model => model.IDChuyenBay)
 
     <div class="col-md-4">
         <label class="form-label">✈️ Máy bay</label>
         @Html.DropDownListFor(model => model.IDMayBay, (SelectList)ViewBag.MayBayList, "-- Chọn máy bay --", new { @class = "form-select" })
-        <span asp-validation-for="IDMayBay" class="text-danger"></span>
+        <span asp-validation-for="IDMayBay" class="text-danger small"></span>
     </div>
 
     <div class="col-md-4">
         <label class="form-label">🛫 Sân bay đi</label>
         @Html.DropDownListFor(model => model.SanBayDi, (SelectList)ViewBag.SanBayList, "-- Chọn sân bay đi --", new { @class = "form-select" })
-        <span asp-validation-for="SanBayDi" class="text-danger"></span>
+        <span asp-validation-for="SanBayDi" class="text-danger small"></span>
     </div>
 
     <div class="col-md-4">
         <label class="form-label">🛬 Sân bay đến</label>
         @Html.DropDownListFor(model => model.SanBayDen, (SelectList)ViewBag.SanBayList, "-- Chọn sân bay đến --", new { @class = "form-select" })
-        <span asp-validation-for="SanBayDen" class="text-danger"></span>
+        <span asp-validation-for="SanBayDen" class="text-danger small"></span>
     </div>
 
     <div class="col-md-6">
         <label class="form-label">🕒 Giờ cất cánh</label>
         <input asp-for="GioCatCanh" type="datetime-local" class="form-control" />
-        <span asp-validation-for="GioCatCanh" class="text-danger"></span>
+        <span asp-validation-for="GioCatCanh" class="text-danger small"></span>
     </div>
 
     <div class="col-md-6">
         <label class="form-label">🕕 Giờ hạ cánh</label>
         <input asp-for="GioHaCanh" type="datetime-local" class="form-control" />
-        <span asp-validation-for="GioHaCanh" class="text-danger"></span>
+        <span asp-validation-for="GioHaCanh" class="text-danger small"></span>
     </div>
 
     <div class="col-md-6">
         <label class="form-label">💵 Giá vé</label>
         <input asp-for="GiaVe" class="form-control" type="number" min="0" />
-        <span asp-validation-for="GiaVe" class="text-danger"></span>
+        <span asp-validation-for="GiaVe" class="text-danger small"></span>
     </div>
 
     <div class="col-md-6">
         <label class="form-label">📌 Tình trạng</label>
         @Html.DropDownListFor(model => model.TinhTrang, (SelectList)ViewBag.TinhTrangList, new { @class = "form-select" })
-        <span asp-validation-for="TinhTrang" class="text-danger"></span>
+        <span asp-validation-for="TinhTrang" class="text-danger small"></span>
     </div>
-<<<<<<< Updated upstream
-</form>
-=======
 
-    <div class="col-12 mt-4">
-        <button type="submit" class="btn btn-primary me-2">
+    <div class="col-12 mt-4 d-flex justify-content-start">
+        <button type="submit" class="btn btn-primary me-3 px-4">
             💾 Lưu thay đổi
         </button>
-        <a asp-action="Index" class="btn btn-secondary">
+        <a asp-action="Index" class="btn btn-outline-secondary px-4">
             ⬅️ Quay lại
         </a>
     </div>
 </form>
 
-    <style>
-        h2 {
-            font-weight: 600;
+<style>
+    h2 {
+        font-weight: 600;
+        font-size: 1.6rem;
+    }
+
+    .form-label {
+        font-weight: 500;
+        color: #333;
+    }
+
+    .form-control,
+    .form-select {
+        border-radius: 10px;
+        padding: 10px 14px;
+        transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        font-size: 0.95rem;
+    }
+
+        .form-control:focus,
+        .form-select:focus {
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.2);
+            border-color: #007bff;
         }
 
-        .form-label {
-            font-weight: 500;
-            color: #333;
+    .btn-primary {
+        background: linear-gradient(135deg, #007bff, #00c6ff);
+        border: none;
+        border-radius: 10px;
+        color: white;
+        font-weight: 500;
+        transition: transform 0.2s ease;
+    }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
         }
 
-        .form-control, .form-select {
-            border-radius: 8px;
-            transition: box-shadow 0.3s ease;
+    .btn-outline-secondary {
+        border-radius: 10px;
+        font-weight: 500;
+        color: #555;
+        background-color: #f1f1f1;
+        border: 1px solid #ccc;
+        transition: background-color 0.2s ease;
+    }
+
+        .btn-outline-secondary:hover {
+            background-color: #e0e0e0;
         }
 
-            .form-control:focus, .form-select:focus {
-                box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
-                border-color: #007bff;
-            }
+    .alert-danger {
+        background-color: #fcebea;
+        border-left: 5px solid #dc3545;
+        font-size: 0.95rem;
+    }
 
-        .btn-primary {
-            background: linear-gradient(to right, #007bff, #00c6ff);
-            border: none;
-            border-radius: 8px;
-        }
-
-        .btn-secondary {
-            border-radius: 8px;
-            background-color: #6c757d;
-            color: white;
-        }
-
-        .alert-danger {
-            background-color: #f8d7da;
-            border-left: 5px solid #dc3545;
-        }
-    </style>
-
->>>>>>> Stashed changes
+    span.text-danger.small {
+        font-size: 0.85rem;
+    }
+</style>

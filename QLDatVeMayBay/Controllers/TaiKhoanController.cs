@@ -229,10 +229,9 @@ namespace QLDatVeMayBay.Controllers
                 new ClaimsPrincipal(claimsIdentity),
                 authProperties);
 
-<<<<<<< Updated upstream
-=======
+
             HttpContext.Session.SetInt32("IDNguoiDung", taiKhoan.NguoiDung.IDNguoiDung);
->>>>>>> Stashed changes
+
             HttpContext.Session.SetString("TenDangNhap", taiKhoan.TenDangNhap);
             HttpContext.Session.SetString("VaiTro", taiKhoan.VaiTro);
 
@@ -249,8 +248,6 @@ namespace QLDatVeMayBay.Controllers
         {
             HttpContext.Session.Clear();
             return RedirectToAction("Index", "Home");
-            await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-            return RedirectToAction("DangNhap");
         }
 
         private async Task SendEmailAsync(string emailNguoiNhan, string subject, string htmlContent)

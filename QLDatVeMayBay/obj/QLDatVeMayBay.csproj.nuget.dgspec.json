@@ -60,7 +60,7 @@
             },
             "EPPlus": {
               "target": "Package",
-              "version": "[8.0.7, )"
+              "version": "[5.8.3, )"
             },
             "MailKit": {
               "target": "Package",

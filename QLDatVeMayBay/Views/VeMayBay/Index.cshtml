@@ -18,7 +18,14 @@
 
 <div class="container mt-4">
     <h2 class="text-primary mb-4"><i class="bi bi-ticket-detailed"></i> Quản lý vé máy bay</h2>
-
+    @if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
     <!-- Bộ lọc -->
     <form method="get" class="row g-3 mb-4 shadow-sm p-3 bg-light rounded">
         <div class="col-md-3">
@@ -59,7 +66,7 @@
 
     <!-- Danh sách vé -->
     <table class="table table-bordered table-hover shadow-sm">
-        <thead class="table-primary">
+        <thead class="table-primary text-center align-middle">
             <tr>
                 <th>ID</th>
                 <th>Người đặt</th>
@@ -67,7 +74,7 @@
                 <th>Ghế</th>
                 <th>Ngày đặt</th>
                 <th>Trạng thái</th>
-                <th class="text-center">Hành động</th>
+                <th>Hành động</th>
             </tr>
         </thead>
         <tbody>
@@ -81,7 +88,7 @@
             {
                 foreach (var ve in Model)
                 {
-                    <tr>
+                    <tr class="align-middle text-center">
                         <td>@ve.IDVe</td>
                         <td>@ve.NguoiDung?.HoTen</td>
                         <td>@ve.ChuyenBay?.IDChuyenBay - @ve.ChuyenBay?.MayBay?.TenHangHK</td>
@@ -89,37 +96,45 @@
                         <td>@ve.ThoiGianDat.ToString("dd/MM/yyyy HH:mm")</td>
                         <td>
                             <span class="badge
-                                        @(ve.TrangThaiVe == "Đã thanh toán" ? "bg-success" :
-                                                                    ve.TrangThaiVe == "Chưa thanh toán" ? "bg-warning text-dark" : "bg-danger")">
+                                    @(ve.TrangThaiVe == "Đã thanh toán" ? "bg-success" :
+                                                                ve.TrangThaiVe == "Chưa thanh toán" ? "bg-warning text-dark" : "bg-danger")">
                         @ve.TrangThaiVe
                     </span>
                 </td>
-                <td class="text-center">
-                    <a asp-action="ChiTiet" asp-route-id="@ve.IDVe" class="btn btn-sm btn-info" title="Xem chi tiết"><i class="bi bi-eye"></i></a>
-                    <a asp-action="Edit" asp-route-id="@ve.IDVe" class="btn btn-sm btn-warning" title="Chỉnh sửa"><i class="bi bi-pencil-square"></i></a>
-                    <button type="button" class="btn btn-sm btn-danger btn-xoa" title="Xoá vé"
-                            data-id="@ve.IDVe"
-                            data-ten="@ve.NguoiDung?.HoTen"
-                            data-chuyenbay="@ve.ChuyenBay?.IDChuyenBay">
-                        <i class="bi bi-trash"></i>
-                    </button>
+                <td>
+                    <div class="d-flex flex-wrap justify-content-center gap-1">
+                        <a asp-action="ChiTiet" asp-route-id="@ve.IDVe" class="btn btn-sm btn-info" title="Xem chi tiết">
+                            <i class="bi bi-eye"></i>
+                        </a>
 
-                            <a asp-action="XuatPDF" asp-route-id="@ve.IDVe" class="btn btn-sm btn-secondary" title="Xuất PDF">
-                                <i class="bi bi-file-earmark-pdf"></i>
-                            </a>
+                                <a asp-action="Edit" asp-route-id="@ve.IDVe" class="btn btn-sm btn-warning" title="Chỉnh sửa">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
 
-                            <form asp-action="GuiEmail" asp-route-id="@ve.IDVe" method="post" style="display:inline;">
-                                <button type="submit" class="btn btn-sm btn-success" title="Gửi email">
-                                    <i class="bi bi-envelope-paper"></i>
+                                <button type="button" class="btn btn-sm btn-danger btn-xoa" title="Xoá vé"
+                                        data-id="@ve.IDVe"
+                                        data-ten="@ve.NguoiDung?.HoTen"
+                                        data-chuyenbay="@ve.ChuyenBay?.IDChuyenBay">
+                                    <i class="bi bi-trash"></i>
                                 </button>
-                            </form>
-                        </td>
 
-            </tr>
+                                <a asp-action="XuatPDF" asp-route-id="@ve.IDVe" class="btn btn-sm btn-secondary" title="Xuất PDF">
+                                    <i class="bi bi-file-earmark-pdf"></i>
+                                </a>
+
+                                <form asp-action="GuiEmail" asp-route-id="@ve.IDVe" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-success" title="Gửi email">
+                                        <i class="bi bi-envelope-paper"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
                         }
             }
         </tbody>
     </table>
+
 
     <!-- Phân trang -->
     @if (totalPages > 1)

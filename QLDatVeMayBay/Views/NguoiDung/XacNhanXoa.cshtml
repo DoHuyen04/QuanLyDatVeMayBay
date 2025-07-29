@@ -21,7 +21,7 @@
                 <li class="list-group-item"><strong>📧 Email:</strong> @Model.Email</li>
                 <li class="list-group-item"><strong>📞 Số điện thoại:</strong> @Model.SoDienThoai</li>
                 <li class="list-group-item"><strong>⚧ Giới tính:</strong> @Model.GioiTinh</li>
-                <li class="list-group-item"><strong>🔐 Trạng thái tài khoản:</strong> @taiKhoan?.TrangThaiTK ?? "Không xác định"</li>
+                <li class="list-group-item"><strong>🔐 Trạng thái tài khoản:</strong> @taiKhoan?.TrangThaiTK</li>
             </ul>
 
             <form asp-action="Xoa" method="post" class="d-flex justify-content-end gap-2">

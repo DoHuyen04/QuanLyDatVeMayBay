@@ -18,8 +18,10 @@ namespace QLDatVeMayBay.AdminViewModels
         [RegularExpression(@"^\+?\d{9,15}$", ErrorMessage = "Số điện thoại phải gồm 9 đến 15 chữ số, có thể bắt đầu bằng dấu +")]
         public string? SoDienThoai { get; set; }
 
-        [RegularExpression(@"^(Nam|Nữ|Khác)?$", ErrorMessage = "Giới tính phải là Nam, Nữ hoặc Khác")]
+        [Required(ErrorMessage = "Vui lòng chọn giới tính")]
+        [RegularExpression(@"^(Nam|Nữ|Khác)$", ErrorMessage = "Giới tính phải là Nam, Nữ hoặc Khác")]
         public string? GioiTinh { get; set; }
+
 
         [StringLength(100, ErrorMessage = "Quốc tịch tối đa 100 ký tự")]
         public string? QuocTich { get; set; }

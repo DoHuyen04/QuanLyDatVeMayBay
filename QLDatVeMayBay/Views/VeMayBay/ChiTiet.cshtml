@@ -1,13 +1,13 @@
 ﻿@model QLDatVeMayBay.Models.VeMayBay
 @{
     ViewData["Title"] = "Chi tiết vé máy bay";
-    Layout = "_AdminLayout"; // Hoặc layout chung nếu có
+    Layout = "_AdminLayout";
 }
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
 
 <div class="container my-5">
-    <div class="card shadow-lg rounded-4 border-0 p-4" style="max-width: 700px; margin: auto; background-image: url('/images/ticket-bg.png'); background-size: cover;">
+    <div class="card shadow-lg rounded-4 border-0 p-4" style="max-width: 720px; margin: auto; background-image: url('/images/ticket-bg.png'); background-size: cover;">
         <div class="card-body bg-white bg-opacity-75 rounded-4">
 
             <div class="text-center mb-4">
@@ -15,32 +15,32 @@
                 <p class="text-muted">Mã vé: <strong>#@Model.IDVe</strong></p>
             </div>
 
-            <div class="row g-3">
-                <div class="col-md-6">
+            <div class="info-row d-flex flex-wrap gap-4 justify-content-between mb-3">
+                <div class="info-item flex-grow-1">
                     <label class="form-label fw-semibold">👤 Hành khách:</label>
                     <div>@Model.NguoiDung?.HoTen</div>
                 </div>
-                <div class="col-md-6">
+                <div class="info-item flex-grow-1">
                     <label class="form-label fw-semibold">✈️ Chuyến bay:</label>
                     <div>@Model.ChuyenBay?.IDChuyenBay - @Model.ChuyenBay?.MayBay?.TenHangHK</div>
                 </div>
-                <div class="col-md-6">
+                <div class="info-item flex-grow-1">
                     <label class="form-label fw-semibold">🪑 Ghế:</label>
                     <div>@Model.Ghe?.HangGhe</div>
                 </div>
-                <div class="col-md-6">
+                <div class="info-item flex-grow-1">
                     <label class="form-label fw-semibold">📅 Thời gian đặt:</label>
                     <div>@Model.ThoiGianDat.ToString("dd/MM/yyyy HH:mm")</div>
                 </div>
-                <div class="col-md-6">
+                <div class="info-item flex-grow-1">
                     <label class="form-label fw-semibold">📍 Từ:</label>
                     <div>@Model.ChuyenBay?.SanBayDiInfo?.TenSanBay</div>
                 </div>
-                <div class="col-md-6">
+                <div class="info-item flex-grow-1">
                     <label class="form-label fw-semibold">📍 Đến:</label>
                     <div>@Model.ChuyenBay?.SanBayDenInfo?.TenSanBay</div>
                 </div>
-                <div class="col-md-12">
+                <div class="info-item flex-grow-1 w-100">
                     <label class="form-label fw-semibold">📌 Trạng thái vé:</label>
                     <span class="badge @(Model.TrangThaiVe == "Đã thanh toán" ? "bg-success" : Model.TrangThaiVe == "Đã huỷ" ? "bg-danger" : "bg-warning text-dark")">
                         @Model.TrangThaiVe
@@ -51,24 +51,29 @@
             <div class="text-center mt-4">
                 <h5 class="fw-semibold">🔳 Mã QR</h5>
                 <img src="https://api.qrserver.com/v1/create-qr-code/?data=VeID:@Model.IDVe;CB:@Model.ChuyenBay?.IDChuyenBay;Nguoi:@Model.NguoiDung?.HoTen&size=160x160"
-                     alt="QR Code" class="rounded p-2 bg-white border shadow-sm" />
+                     alt="QR Code" class="qr-code" />
                 <div class="small text-muted mt-1">Mã QR dùng để check-in</div>
             </div>
 
-            <div class="text-center mt-4">
-                <a href="/VeMayBay/Index" class="btn btn-outline-primary me-2">
+            <div class="button-group text-center mt-4">
+                <a href="/VeMayBay/Index" class="btn btn-outline-primary">
                     <i class="bi bi-arrow-left"></i> Quay lại danh sách
                 </a>
 
                 <a href="/VeMayBay/XacNhanXoa/@Model.IDVe" class="btn btn-outline-danger">
                     <i class="bi bi-trash3"></i> Xoá vé này
                 </a>
+
+                <form asp-action="GuiEmail" asp-route-id="@Model.IDVe" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-success" title="Gửi email">
+                        <i class="bi bi-envelope-paper"></i> Gửi email
+                    </button>
+                </form>
             </div>
+
         </div>
     </div>
 </div>
-<<<<<<< Updated upstream
-=======
 
 <style>
     /* Container vé */
@@ -112,17 +117,26 @@
         color: #2c3e50;
     }
 
-    /* Thông tin vé */
-    .row.g-3 > div > div {
-        font-size: 1.1rem;
-        color: #34495e;
-        font-weight: 500;
+    /* Thông tin vé ngang */
+    .info-row {
+        gap: 1.5rem;
     }
+
+    .info-item {
+        min-width: 180px;
+        flex-basis: 30%;
+    }
+
+        .info-item div {
+            font-size: 1.1rem;
+            color: #34495e;
+            font-weight: 500;
+        }
 
     /* Badge trạng thái vé */
     .badge {
         font-size: 1.1rem;
-        padding: 0.5em 1em;
+        padding: 0.5em 1.2em;
         border-radius: 20px;
         font-weight: 700;
         text-transform: uppercase;
@@ -136,39 +150,69 @@
         margin-bottom: 0.8rem;
     }
 
-    img.rounded.p-2.bg-white.border.shadow-sm {
+    .qr-code {
         width: 160px;
         height: 160px;
         border-radius: 16px !important;
         border: 1.5px solid #ddd;
         box-shadow: 0 6px 14px rgba(0,0,0,0.1);
         transition: transform 0.3s ease;
+        padding: 8px;
+        background-color: white;
+        display: inline-block;
     }
 
-        img.rounded.p-2.bg-white.border.shadow-sm:hover {
+        .qr-code:hover {
             transform: scale(1.05);
         }
 
-    /* Các nút quay lại, xoá vé */
-    .text-center.mt-4 > a.btn {
+    /* Nhóm nút button đồng bộ */
+    .button-group > * {
         font-weight: 600;
-        padding: 10px 18px;
+        padding: 10px 22px;
         border-radius: 28px;
-        font-size: 1rem;
+        font-size: 1.1rem;
         transition: all 0.3s ease;
+        margin: 0 8px 8px 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        text-decoration: none;
     }
 
-    .text-center.mt-4 > a.btn-outline-primary:hover {
-        background-color: #0d6efd;
+    .button-group .btn-outline-primary {
+        border-color: #0d6efd;
+        color: #0d6efd;
+    }
+
+        .button-group .btn-outline-primary:hover {
+            background-color: #0d6efd;
+            color: white;
+            box-shadow: 0 8px 18px rgba(13,110,253,0.4);
+        }
+
+    .button-group .btn-outline-danger {
+        border-color: #dc3545;
+        color: #dc3545;
+    }
+
+        .button-group .btn-outline-danger:hover {
+            background-color: #dc3545;
+            color: white;
+            box-shadow: 0 8px 18px rgba(220,53,69,0.4);
+        }
+
+    .button-group .btn-success {
+        background-color: #198754;
         color: white;
-        box-shadow: 0 8px 18px rgba(13,110,253,0.4);
+        border: none;
     }
 
-    .text-center.mt-4 > a.btn-outline-danger:hover {
-        background-color: #dc3545;
-        color: white;
-        box-shadow: 0 8px 18px rgba(220,53,69,0.4);
-    }
+        .button-group .btn-success:hover {
+            background-color: #157347;
+            box-shadow: 0 8px 18px rgba(25,135,84,0.5);
+            color: white;
+        }
 
-    </style >
->>>>>>> Stashed changes
+    
+</style>

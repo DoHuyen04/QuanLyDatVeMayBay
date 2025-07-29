@@ -93,17 +93,11 @@ namespace QLDatVeMayBay.Migrations
 
             modelBuilder.Entity("QLDatVeMayBay.Models.LoaiMayBay", b =>
                 {
-<<<<<<< Updated upstream
-                    b.Property<string>("LoaiMayBayId")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-=======
                     b.Property<int>("LoaiMayBayId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("LoaiMayBayId"));
->>>>>>> Stashed changes
 
                     b.Property<string>("MoTa")
                         .HasMaxLength(255)
@@ -149,9 +143,8 @@ namespace QLDatVeMayBay.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IDMayBay"));
 
-                    b.Property<string>("LoaiMayBayId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(50)");
+                    b.Property<int>("LoaiMayBayId")
+                        .HasColumnType("int");
 
                     b.Property<string>("TenHangHK")
                         .IsRequired()
@@ -378,7 +371,7 @@ namespace QLDatVeMayBay.Migrations
             modelBuilder.Entity("QLDatVeMayBay.Models.MayBay", b =>
                 {
                     b.HasOne("QLDatVeMayBay.Models.LoaiMayBay", "LoaiMayBay")
-                        .WithMany()
+                        .WithMany("MayBays")
                         .HasForeignKey("LoaiMayBayId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -433,6 +426,11 @@ namespace QLDatVeMayBay.Migrations
                     b.Navigation("Ghe");
 
                     b.Navigation("NguoiDung");
+                });
+
+            modelBuilder.Entity("QLDatVeMayBay.Models.LoaiMayBay", b =>
+                {
+                    b.Navigation("MayBays");
                 });
 
             modelBuilder.Entity("QLDatVeMayBay.Models.NguoiDung", b =>

@@ -52,22 +52,15 @@
                     <label for="trangThaiVe" class="form-label">📝 Chọn trạng thái mới</label>
                     @Html.DropDownList(
                                         "trangThaiVe",
-<<<<<<< Updated upstream
                                         (List<SelectListItem>)ViewBag.TrangThaiList,
-                                        "-- Chọn trạng thái mới --",
-                                        new { @class = "form-select", required = "required" }
-                                        )
-                    @Html.ValidationMessage("trangThaiVe", null, new { @class = "text-danger" })
-=======
-                                        trangThaiList,
                                         "-- Chọn trạng thái mới --",
                                         new { @class = "form-select", required = "required" }
                                         )
                     <span class="text-danger">
                         @Html.ValidationMessage("trangThaiVe")
                     </span>
->>>>>>> Stashed changes
                 </div>
+
 
                 <div class="d-flex justify-content-between">
                     <a asp-action="Index" class="btn btn-secondary">⬅️ Quay lại</a>

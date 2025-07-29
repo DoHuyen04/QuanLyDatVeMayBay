@@ -12,7 +12,7 @@ using QLDatVeMayBay.Data;
 namespace QLDatVeMayBay.Migrations
 {
     [DbContext(typeof(QLDatVeMayBayContext))]
-    [Migration("20250717224039_hieuhieu")]
+    [Migration("20250719071629_hieuhieu")]
     partial class hieuhieu
     {
         /// <inheritdoc />
@@ -149,9 +149,6 @@ namespace QLDatVeMayBay.Migrations
                     b.Property<int>("LoaiMayBayId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("LoaiMayBayId1")
-                        .HasColumnType("int");
-
                     b.Property<string>("TenHangHK")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -160,8 +157,6 @@ namespace QLDatVeMayBay.Migrations
                     b.HasKey("IDMayBay");
 
                     b.HasIndex("LoaiMayBayId");
-
-                    b.HasIndex("LoaiMayBayId1");
 
                     b.ToTable("MayBay");
                 });
@@ -320,9 +315,6 @@ namespace QLDatVeMayBay.Migrations
                     b.Property<string>("LoaiVe")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("NguoiDungIDNguoiDung")
-                        .HasColumnType("int");
-
                     b.Property<DateTime>("ThoiGianDat")
                         .HasColumnType("datetime2");
 
@@ -337,8 +329,6 @@ namespace QLDatVeMayBay.Migrations
                     b.HasIndex("IDGhe");
 
                     b.HasIndex("IDNguoiDung");
-
-                    b.HasIndex("NguoiDungIDNguoiDung");
 
                     b.ToTable("VeMayBay");
                 });
@@ -384,14 +374,10 @@ namespace QLDatVeMayBay.Migrations
             modelBuilder.Entity("QLDatVeMayBay.Models.MayBay", b =>
                 {
                     b.HasOne("QLDatVeMayBay.Models.LoaiMayBay", "LoaiMayBay")
-                        .WithMany()
+                        .WithMany("MayBays")
                         .HasForeignKey("LoaiMayBayId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
-
-                    b.HasOne("QLDatVeMayBay.Models.LoaiMayBay", null)
-                        .WithMany("MayBays")
-                        .HasForeignKey("LoaiMayBayId1");
 
                     b.Navigation("LoaiMayBay");
                 });
@@ -429,18 +415,14 @@ namespace QLDatVeMayBay.Migrations
                     b.HasOne("QLDatVeMayBay.Models.GheNgoi", "Ghe")
                         .WithMany()
                         .HasForeignKey("IDGhe")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("QLDatVeMayBay.Models.NguoiDung", "NguoiDung")
-                        .WithMany()
+                        .WithMany("VeMayBays")
                         .HasForeignKey("IDNguoiDung")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.HasOne("QLDatVeMayBay.Models.NguoiDung", null)
-                        .WithMany("VeMayBays")
-                        .HasForeignKey("NguoiDungIDNguoiDung");
 
                     b.Navigation("ChuyenBay");
 

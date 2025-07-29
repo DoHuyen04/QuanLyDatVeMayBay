@@ -2,10 +2,11 @@
 using Microsoft.EntityFrameworkCore;
 using QLDatVeMayBay.Data;
 using QLDatVeMayBay.Services;
+using OfficeOpenXml; // Dành cho EPPlus 8+
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ✅ Cấu hình xác thực Cookie
+// ======= 🔒 1. Xác thực Cookie =======
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
@@ -14,66 +15,60 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.AccessDeniedPath = "/TaiKhoan/AccessDenied";
     });
 
-// ✅ Cấu hình EF DbContext
+// ======= 🗃 2. Cấu hình DbContext =======
 builder.Services.AddDbContext<QLDatVeMayBayContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("QLDatVeMayBayContext")));
 
-// ✅ Cấu hình gửi email từ appsettings.json
+// ======= 📧 3. Cấu hình EmailService =======
 builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
-builder.Services.AddScoped<IEmailSender, EmailSender>();
-builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
-builder.Services.AddScoped<EmailService>(); // dùng trực tiếp
+builder.Services.AddScoped<IEmailSender, EmailSender>(); // Interface
+builder.Services.AddScoped<EmailService>();              // Nếu dùng cụ thể
 
-// ✅ Cho phép dùng session
+// ======= 📁 4. EPPlus License (EPPlus 8+) =======
+ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
+
+// ======= 🧠 5. Session và Context =======
 builder.Services.AddSession(options =>
 {
-    options.IdleTimeout = TimeSpan.FromMinutes(30); // Hết hạn sau 30 phút không hoạt động
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
 });
-
-// ✅ Cho phép inject HttpContextAccessor
 builder.Services.AddHttpContextAccessor();
 
-// ✅ Thêm MVC + Razor View
+// ======= 🖥️ 6. MVC + Razor =======
 builder.Services.AddControllersWithViews();
-builder.Services.AddScoped<EmailService>();
-builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
-builder.Services.AddScoped<EmailService>(); // ← Dịch vụ gửi email
-
 
 var app = builder.Build();
 
-// ✅ Middleware lỗi
+// ======= ⚠️ 7. Middleware xử lý lỗi =======
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
 
+// ======= 🧩 8. Middleware pipeline =======
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
 
-// ✅ Middleware xác thực và phân quyền
-app.UseAuthentication();
+app.UseAuthentication();   // Bắt buộc trước Authorization
 app.UseAuthorization();
 
-// ✅ Bắt buộc: Middleware Session (sau UseRouting, trước MapRoutes)
-app.UseSession();
+app.UseSession();          // Bắt buộc sau Routing, trước MapRoute
 
-// ✅ Định tuyến mặc định
+// ======= 🗺️ 9. Định tuyến =======
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
-// ✅ Tự động migrate CSDL (nếu cần)
+// ======= 🛠️ 10. Tự động migrate nếu cần (tùy chỉnh thêm nếu cần ApplyMigrations) =======
 using (var scope = app.Services.CreateScope())
 {
-    var services = scope.ServiceProvider;
-    var context = services.GetRequiredService<QLDatVeMayBayContext>();
-    context.Database.Migrate();
+    var context = scope.ServiceProvider.GetRequiredService<QLDatVeMayBayContext>();
+    // context.Database.Migrate(); // ← Uncomment nếu muốn tự động migrate DB
 }
 
 app.Run();

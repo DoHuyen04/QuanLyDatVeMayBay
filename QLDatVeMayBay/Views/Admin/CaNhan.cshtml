@@ -3,6 +3,13 @@
     ViewData["Title"] = "Thông tin cá nhân";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
+<!-- Bootstrap -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Bootstrap-select -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/css/bootstrap-select.min.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/js/bootstrap-select.min.js"></script>
 
 <style>
     /* Tối ưu cho form */
@@ -79,46 +86,75 @@
     }
 
     <form method="post" asp-action="CaNhan" novalidate>
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
         <div class="mb-4">
-            <label for="TenDangNhap" class="form-label">Tên đăng nhập</label>
-            <input type="text" id="TenDangNhap" class="form-control" asp-for="TenDangNhap" readonly />
+            <label asp-for="TenDangNhap" class="form-label"></label>
+            <input asp-for="TenDangNhap" class="form-control" readonly />
         </div>
 
         <div class="mb-4">
-            <label for="HoTen" class="form-label">Họ tên <span class="text-danger">*</span></label>
-            <input type="text" id="HoTen" class="form-control" asp-for="HoTen" placeholder="Nhập họ tên đầy đủ" />
+            <label asp-for="HoTen" class="form-label"></label><span class="text-danger">*</span>
+            <input asp-for="HoTen" class="form-control" placeholder="Nhập họ tên đầy đủ" />
             <span asp-validation-for="HoTen" class="validation-message"></span>
         </div>
 
         <div class="mb-4">
-            <label for="Email" class="form-label">Email <span class="text-danger">*</span></label>
-            <input type="email" id="Email" class="form-control" asp-for="Email" placeholder="example@domain.com" />
+            <label asp-for="Email" class="form-label"></label><span class="text-danger">*</span>
+            <input asp-for="Email" class="form-control" placeholder="example@domain.com" />
             <span asp-validation-for="Email" class="validation-message"></span>
         </div>
 
         <div class="mb-4">
-            <label for="SoDienThoai" class="form-label">Số điện thoại</label>
-            <input type="tel" id="SoDienThoai" class="form-control" asp-for="SoDienThoai" placeholder="Nhập số điện thoại" />
+            <label asp-for="SoDienThoai" class="form-label"></label>
+            <input asp-for="SoDienThoai" class="form-control" placeholder="Nhập số điện thoại" />
+            <span asp-validation-for="SoDienThoai" class="validation-message"></span>
         </div>
 
         <div class="mb-4">
-            <label for="GioiTinh" class="form-label">Giới tính</label>
-            <select id="GioiTinh" class="form-select" asp-for="GioiTinh">
+            <label asp-for="GioiTinh" class="form-label"></label>
+            <select asp-for="GioiTinh" class="form-select">
                 <option value="">Chọn giới tính</option>
-                <option value="Nam" selected="@Model.GioiTinh == " Nam"">Nam</option>
-                <option value="Nữ" selected="@Model.GioiTinh == " Nữ"">Nữ</option>
-                <option value="Khác" selected="@Model.GioiTinh == " Khác"">Khác</option>
+                <option value="Nam">Nam</option>
+                <option value="Nữ">Nữ</option>
+                <option value="Khác">Khác</option>
             </select>
+            <span asp-validation-for="GioiTinh" class="validation-message"></span>
         </div>
 
         <div class="mb-4">
-            <label for="QuocTich" class="form-label">Quốc tịch</label>
-            <input type="text" id="QuocTich" class="form-control" asp-for="QuocTich" placeholder="Nhập quốc tịch" />
+            <label asp-for="QuocTich" class="form-label">Quốc tịch</label>
+            <select asp-for="QuocTich" class="form-select">
+                <option value="">-- Chọn quốc tịch --</option>
+                <option value="Việt Nam">🇻🇳 Việt Nam</option>
+                <option value="Hoa Kỳ">🇺🇸 Hoa Kỳ</option>
+                <option value="Anh">🇬🇧 Anh</option>
+                <option value="Pháp">🇫🇷 Pháp</option>
+                <option value="Đức">🇩🇪 Đức</option>
+                <option value="Canada">🇨🇦 Canada</option>
+                <option value="Úc">🇦🇺 Úc</option>
+                <option value="Nhật Bản">🇯🇵 Nhật Bản</option>
+                <option value="Hàn Quốc">🇰🇷 Hàn Quốc</option>
+                <option value="Trung Quốc">🇨🇳 Trung Quốc</option>
+                <option value="Thái Lan">🇹🇭 Thái Lan</option>
+                <option value="Singapore">🇸🇬 Singapore</option>
+                <option value="Malaysia">🇲🇾 Malaysia</option>
+                <option value="Indonesia">🇮🇩 Indonesia</option>
+                <option value="Ấn Độ">🇮🇳 Ấn Độ</option>
+                <option value="Nga">🇷🇺 Nga</option>
+                <option value="Ý">🇮🇹 Ý</option>
+                <option value="Tây Ban Nha">🇪🇸 Tây Ban Nha</option>
+                <option value="Hà Lan">🇳🇱 Hà Lan</option>
+                <option value="Thụy Sĩ">🇨🇭 Thụy Sĩ</option>
+            </select>
+            <span asp-validation-for="QuocTich" class="validation-message text-danger"></span>
         </div>
 
+
         <div class="mb-4">
-            <label for="CCCD" class="form-label">Số CCCD/CMND</label>
-            <input type="text" id="CCCD" class="form-control" asp-for="CCCD" placeholder="Nhập số CCCD hoặc CMND" />
+            <label asp-for="CCCD" class="form-label"></label>
+            <input asp-for="CCCD" class="form-control" placeholder="Nhập số CCCD hoặc CMND" />
+            <span asp-validation-for="CCCD" class="validation-message"></span>
         </div>
 
         <div class="text-center">

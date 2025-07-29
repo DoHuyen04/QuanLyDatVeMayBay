@@ -36,11 +36,10 @@ namespace QLDatVeMayBay.Data
                 .HasKey(l => l.LoaiMayBayId);
 
             modelBuilder.Entity<MayBay>()
-                .HasOne(m => m.LoaiMayBay)
-                .WithMany()
-                .HasForeignKey(m => m.LoaiMayBayId)
-                .OnDelete(DeleteBehavior.Restrict);
-
+        .HasOne(mb => mb.LoaiMayBay)
+        .WithMany(lmb => lmb.MayBays)
+        .HasForeignKey(mb => mb.LoaiMayBayId)
+        .OnDelete(DeleteBehavior.Restrict);
             modelBuilder.Entity<SanBay>()
                 .HasKey(s => s.IDSanBay);
 

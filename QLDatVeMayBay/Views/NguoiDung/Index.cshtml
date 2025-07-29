@@ -26,8 +26,7 @@
     <div class="col-md-auto">
         <button type="submit" class="btn btn-primary">🔍 Tìm kiếm</button>
         <a href="/NguoiDung/Index" class="btn btn-secondary">🔄 Làm mới</a>
-        <a href="/NguoiDung/XuatExcel?tuKhoa=@ViewBag.TuKhoa&trangThai=@ViewBag.TrangThai&vaiTro=@ViewBag.VaiTro"
-           class="btn btn-success">📄 Xuất Excel</a>
+        <a href="@Url.Action("XuatExcel", new { tuKhoa = ViewBag.TuKhoa, trangThai = ViewBag.TrangThai, vaiTro = ViewBag.VaiTro })" class="btn btn-success">📄 Xuất Excel</a>
     </div>
 </form>
 
@@ -67,7 +66,8 @@
                         </span>
                     </td>
                     <td class="text-center">
-                        <a class="btn btn-sm btn-info" data-bs-toggle="collapse" href="#@toggleId" role="button" aria-expanded="false">
+                        <a class="btn btn-sm btn-info" data-bs-toggle="collapse" href="#@toggleId"
+                           role="button" aria-expanded="false" aria-controls="@toggleId">
                             📜 Lịch sử vé
                         </a>
                         <a href="/NguoiDung/ChiTiet?tenDangNhap=@n.TenDangNhap" class="btn btn-sm btn-primary">🔎 Chi tiết</a>
@@ -98,12 +98,19 @@
                                     {
                                         <tr>
                                             <td>@ve.IDVe</td>
-                                            <td>@ve.ChuyenBay?.IDChuyenBay</td>
-                                            <td>@ve.Ghe?.HangGhe</td>
+                                            <td>@(ve.ChuyenBay != null ? ve.ChuyenBay.IDChuyenBay.ToString() : "Không có")</td>
+                                            <td>@(ve.Ghe?.HangGhe ?? "Chưa chọn")</td>
                                             <td>@ve.ThoiGianDat.ToString("dd/MM/yyyy HH:mm")</td>
-                                            <td>@ve.TrangThaiVe</td>
-                                        </tr>
-                                    }
+                                            <td>
+                                                <span class="badge
+                                                                    @(ve.TrangThaiVe == "Đã thanh toán" ? "bg-success" :
+                                                                                                            ve.TrangThaiVe == "Chưa thanh toán" ? "bg-warning text-dark" :
+                                                                                                            "bg-secondary")">
+                                    @ve.TrangThaiVe
+                                </span>
+                            </td>
+                        </tr>
+                                                }
                                 </tbody>
                             </table>
                         }
@@ -140,9 +147,6 @@
 
 @section Scripts {
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<<<<<<< Updated upstream
-}
-=======
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     @if (TempData["Message"] != null)
@@ -160,4 +164,3 @@
         </text>
     }
 }
->>>>>>> Stashed changes

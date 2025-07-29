@@ -103,6 +103,10 @@ namespace QLDatVeMayBay.Controllers
             {
                 ModelState.AddModelError(nameof(chuyenBay.GiaVe), "Giá vé phải lớn hơn 0.");
             }
+            if (string.IsNullOrWhiteSpace(chuyenBay.TinhTrang))
+            {
+                ModelState.AddModelError(nameof(chuyenBay.TinhTrang), "Vui lòng chọn tình trạng chuyến bay.");
+            }
 
             // Kiểm tra ID máy bay có tồn tại không
             bool mayBayExists = await _context.MayBay.AnyAsync(m => m.IDMayBay == chuyenBay.IDMayBay);

@@ -5,8 +5,10 @@
       "PackagePath": "staticwebassets\\QLDatVeMayBay.dnzpb2mci0.bundle.scp.css"
     },
     {
-<<<<<<< Updated upstream
-=======
+      "Id": "C:\\Users\\user\\OneDrive\\Tài liệu\\GitHub\\DoAn_QLDatVeMayBay\\QLDatVeMayBay\\wwwroot\\NewFolder.rar",
+      "PackagePath": "staticwebassets\\NewFolder.rar"
+    },
+    {
       "Id": "C:\\Users\\user\\OneDrive\\Tài liệu\\GitHub\\DoAn_QLDatVeMayBay\\QLDatVeMayBay\\wwwroot\\NewFolder\\acb.png",
       "PackagePath": "staticwebassets\\NewFolder\\acb.png"
     },
@@ -67,7 +69,6 @@
       "PackagePath": "staticwebassets\\NewFolder\\vnpay.png"
     },
     {
->>>>>>> Stashed changes
       "Id": "C:\\Users\\user\\OneDrive\\Tài liệu\\GitHub\\DoAn_QLDatVeMayBay\\QLDatVeMayBay\\wwwroot\\css\\site.css",
       "PackagePath": "staticwebassets\\css\\site.css"
     },
@@ -76,8 +77,10 @@
       "PackagePath": "staticwebassets\\favicon.ico"
     },
     {
-<<<<<<< Updated upstream
-=======
+      "Id": "C:\\Users\\user\\OneDrive\\Tài liệu\\GitHub\\DoAn_QLDatVeMayBay\\QLDatVeMayBay\\wwwroot\\images.rar",
+      "PackagePath": "staticwebassets\\images.rar"
+    },
+    {
       "Id": "C:\\Users\\user\\OneDrive\\Tài liệu\\GitHub\\DoAn_QLDatVeMayBay\\QLDatVeMayBay\\wwwroot\\images\\NenTimKiem.jpg",
       "PackagePath": "staticwebassets\\images\\NenTimKiem.jpg"
     },
@@ -94,7 +97,6 @@
       "PackagePath": "staticwebassets\\images\\admin-avatar.png"
     },
     {
->>>>>>> Stashed changes
       "Id": "C:\\Users\\user\\OneDrive\\Tài liệu\\GitHub\\DoAn_QLDatVeMayBay\\QLDatVeMayBay\\wwwroot\\js\\site.js",
       "PackagePath": "staticwebassets\\js\\site.js"
     },

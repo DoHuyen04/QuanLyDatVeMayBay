@@ -14,6 +14,9 @@ using iText.Layout.Element;
 using iText.Kernel.Geom;
 using iText.Kernel.Font;
 using iText.IO.Font.Constants;
+using OfficeOpenXml.Style;
+using System.Drawing;
+using QLDatVeMayBay.Services;
 namespace QLDatVeMayBay.Controllers
 {
     [Authorize(Roles = "Admin")]
@@ -21,11 +24,13 @@ namespace QLDatVeMayBay.Controllers
     {
         private readonly QLDatVeMayBayContext _context;
         private const int PageSize = 10;
-
-        public VeMayBayController(QLDatVeMayBayContext context)
+        private readonly IEmailSender _emailSender;
+        public VeMayBayController(QLDatVeMayBayContext context, IEmailSender emailSender)
         {
             _context = context;
+            _emailSender = emailSender;
         }
+
 
         public async Task<IActionResult> Index(string tuKhoa, string trangThai, int? idChuyenBay, string hangGhe, DateTime? ngayDat, int page = 1)
         {
@@ -219,26 +224,42 @@ namespace QLDatVeMayBay.Controllers
             var ve = await _context.VeMayBay
                 .Include(v => v.NguoiDung)
                 .Include(v => v.ChuyenBay).ThenInclude(cb => cb.MayBay)
+                .Include(v => v.ChuyenBay).ThenInclude(cb => cb.SanBayDiInfo)
+                .Include(v => v.ChuyenBay).ThenInclude(cb => cb.SanBayDenInfo)
                 .Include(v => v.Ghe)
                 .FirstOrDefaultAsync(v => v.IDVe == id);
 
             if (ve == null) return NotFound();
 
-            var message = new MailMessage("your_email@example.com", ve.NguoiDung.Email)
-            {
-                Subject = "Thông tin vé máy bay của bạn",
-                Body = $"Chào {ve.NguoiDung.HoTen},\n\nĐây là thông tin vé của bạn: Mã vé: {ve.IDVe}, Chuyến bay: {ve.IDChuyenBay}, Ghế: {ve.Ghe.HangGhe}, Trạng thái: {ve.TrangThaiVe}, Thời gian đặt: {ve.ThoiGianDat}",
-            };
+            var noiDungHTML = EmailHelper.TaoNoiDungVeHTML(ve);
 
-            using var smtp = new SmtpClient("smtp.yourserver.com")
+            var message = new MailMessage
             {
-                Credentials = new NetworkCredential("your_email@example.com", "your_password"),
+                From = new MailAddress("hethong@gmail.com", "Hệ thống đặt vé máy bay"),
+                Subject = "Thông tin vé máy bay của bạn",
+                Body = noiDungHTML,
+                IsBodyHtml = true
+            };
+            message.To.Add(ve.NguoiDung.Email);
+
+            using var smtp = new SmtpClient("smtp.gmail.com")
+            {
+                Port = 587,
+                Credentials = new NetworkCredential("dohuyen34204@gmail.com", "qxqv ffox oebm wsoe"),
                 EnableSsl = true
             };
-            await smtp.SendMailAsync(message);
 
-            TempData["Message"] = "Đã gửi email vé thành công.";
-            return RedirectToAction("ChiTiet", new { id });
+            try
+            {
+                await smtp.SendMailAsync(message);
+                TempData["Message"] = "✅ Đã gửi email vé thành công!";
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "❌ Gửi email thất bại: " + ex.Message;
+            }
+
+            return RedirectToAction("Index");
         }
 
         public async Task<IActionResult> XuatPDF(int id)
@@ -284,40 +305,83 @@ namespace QLDatVeMayBay.Controllers
             return RedirectToAction("Index");
         }
         public async Task<IActionResult> XuatExcel(string tuKhoa, string trangThai, int? idChuyenBay, string hangGhe, DateTime? ngayDat)
-        {
-            var query = _context.VeMayBay
-                .Include(v => v.NguoiDung)
-                .Include(v => v.ChuyenBay).ThenInclude(cb => cb.MayBay)
-                .Include(v => v.Ghe)
-                .AsQueryable();
-
-            var list = await query.ToListAsync();
-
-            using var package = new ExcelPackage();
-            var ws = package.Workbook.Worksheets.Add("VeMayBay");
-            ws.Cells[1, 1].Value = "ID";
-            ws.Cells[1, 2].Value = "Người đặt";
-            ws.Cells[1, 3].Value = "Chuyến bay";
-            ws.Cells[1, 4].Value = "Hạng ghế";
-            ws.Cells[1, 5].Value = "Thời gian đặt";
-            ws.Cells[1, 6].Value = "Trạng thái";
-
-            for (int i = 0; i < list.Count; i++)
             {
-                var v = list[i];
-                ws.Cells[i + 2, 1].Value = v.IDVe;
-                ws.Cells[i + 2, 2].Value = v.NguoiDung?.HoTen;
-                ws.Cells[i + 2, 3].Value = v.ChuyenBay?.IDChuyenBay;
-                ws.Cells[i + 2, 4].Value = v.Ghe?.HangGhe;
-                ws.Cells[i + 2, 5].Value = v.ThoiGianDat.ToString("dd/MM/yyyy HH:mm");
-                ws.Cells[i + 2, 6].Value = v.TrangThaiVe;
+                var query = _context.VeMayBay
+                    .Include(v => v.NguoiDung)
+                    .Include(v => v.ChuyenBay).ThenInclude(cb => cb.MayBay)
+                    .Include(v => v.Ghe)
+                    .AsQueryable();
+
+                var list = await query.ToListAsync();
+
+                ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
+                using var package = new ExcelPackage();
+                var ws = package.Workbook.Worksheets.Add("VeMayBay");
+
+                // Header
+                var headers = new[] { "ID", "Người đặt", "Chuyến bay", "Hạng ghế", "Thời gian đặt", "Trạng thái" };
+                for (int i = 0; i < headers.Length; i++)
+                {
+                    ws.Cells[1, i + 1].Value = headers[i];
+                }
+
+                // Style header
+                using (var headerRange = ws.Cells[1, 1, 1, headers.Length])
+                {
+                    headerRange.Style.Font.Bold = true;
+                    headerRange.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                    headerRange.Style.Fill.BackgroundColor.SetColor(Color.LightSteelBlue);
+                    headerRange.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    headerRange.Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    headerRange.Style.Border.Top.Style = ExcelBorderStyle.Thin;
+                    headerRange.Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+                    headerRange.Style.Border.Left.Style = ExcelBorderStyle.Thin;
+                    headerRange.Style.Border.Right.Style = ExcelBorderStyle.Thin;
+                }
+
+                // Data rows
+                for (int i = 0; i < list.Count; i++)
+                {
+                    var v = list[i];
+                    int row = i + 2;
+                    ws.Cells[row, 1].Value = v.IDVe;
+                    ws.Cells[row, 2].Value = v.NguoiDung?.HoTen ?? "";
+                    ws.Cells[row, 3].Value = v.ChuyenBay?.IDChuyenBay.ToString() ?? "";
+                    ws.Cells[row, 4].Value = v.Ghe?.HangGhe ?? "";
+                    ws.Cells[row, 5].Value = v.ThoiGianDat;
+                    ws.Cells[row, 6].Value = v.TrangThaiVe ?? "";
+
+                    // Style từng cell
+                    ws.Cells[row, 1].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    ws.Cells[row, 2].Style.HorizontalAlignment = ExcelHorizontalAlignment.Left;
+                    ws.Cells[row, 3].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    ws.Cells[row, 4].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    ws.Cells[row, 5].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    ws.Cells[row, 6].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+
+                    // Định dạng ngày tháng cho cột 5
+                    ws.Cells[row, 5].Style.Numberformat.Format = "dd/MM/yyyy HH:mm";
+
+                    // Thêm viền cho từng ô
+                    for (int col = 1; col <= headers.Length; col++)
+                    {
+                        var cell = ws.Cells[row, col];
+                        cell.Style.Border.Top.Style = ExcelBorderStyle.Thin;
+                        cell.Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+                        cell.Style.Border.Left.Style = ExcelBorderStyle.Thin;
+                        cell.Style.Border.Right.Style = ExcelBorderStyle.Thin;
+                    }
+                }
+
+                // Tự động co giãn cột theo nội dung
+                ws.Cells[ws.Dimension.Address].AutoFitColumns();
+
+                var stream = new MemoryStream();
+                package.SaveAs(stream);
+                stream.Position = 0;
+
+                return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "VeMayBay.xlsx");
             }
 
-            var stream = new MemoryStream();
-            package.SaveAs(stream);
-            stream.Position = 0;
-
-            return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "VeMayBay.xlsx");
-        }
-    }
+}
 }

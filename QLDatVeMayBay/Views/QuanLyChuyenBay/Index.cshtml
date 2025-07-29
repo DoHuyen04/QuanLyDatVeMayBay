@@ -6,746 +6,456 @@
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 <style>
-    .flight-management {
+    :root {
+        --primary: #0066ff;
+        --primary-gradient: linear-gradient(135deg, #4a90e2, #0066ff);
+        --primary-hover: #0052cc;
+        --success: #28a745;
+        --success-gradient: linear-gradient(135deg, #3ac162, #28a745);
+        --success-hover: #1e7e34;
+        --warning: #ffc107;
+        --warning-gradient: linear-gradient(135deg, #ffda6a, #ffc107);
+        --warning-hover: #d39e00;
+        --danger: #dc3545;
+        --danger-gradient: linear-gradient(135deg, #e55358, #dc3545);
+        --danger-hover: #a71d2a;
+        --light: #f8f9fa;
+        --gray: #6c757d;
+        --shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        --text-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    }
+
+    /* BODY & CONTAINER */
+    body {
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        padding: 20px 15px;
-        background: #f8fafc;
-        color: #2c3e50;
-        min-height: 100vh;
+        background: white;
+        margin: 0;
+        padding: 0;
+        color: #222;
     }
 
-    .main-container {
+    .container-wrapper {
         max-width: 1200px;
-        margin: 0 auto;
+        margin: 2rem auto;
+        padding: 0 1rem;
     }
 
-    /* Header Section */
+    /* HEADER */
     .header-section {
         text-align: center;
-        margin-bottom: 30px;
+        margin-bottom: 2.5rem;
     }
 
-<<<<<<< Updated upstream
-    .header-section::before {
-        content: '';
-        position: absolute;
-        top: -50%;
-        right: -50%;
-        width: 200%;
-        height: 200%;
-        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
-        animation: float 20s infinite linear;
-    }
-
-    
-
-=======
->>>>>>> Stashed changes
-    .header-title {
-        font-size: 2.6rem;
-        font-weight: 700;
-        color: #0d6efd;
-        margin-bottom: 8px;
-    }
-
-        .header-title i {
-            margin-right: 10px;
+        .header-section h1 {
+            font-size: 2.8rem;
+            color: var(--primary);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
         }
 
-    .header-subtitle {
-        font-size: 1.15rem;
-        color: #6c757d;
-    }
+        .header-section p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-top: 0.3rem;
+            font-weight: 600;
+        }
 
-    /* Stats Cards */
+    /* STAT CARDS */
     .stats-cards {
         display: flex;
-        gap: 25px;
-        justify-content: center;
+        gap: 28px;
         flex-wrap: wrap;
-        margin-bottom: 40px;
+        justify-content: center;
+        margin-bottom: 3rem;
     }
 
     .stat-card {
         background: white;
-        box-shadow: 0 8px 18px rgba(0,0,0,0.08);
-        border-radius: 16px;
-        padding: 25px 30px;
-        width: 180px;
+        border-radius: 18px;
+        padding: 28px 20px;
+        width: 210px;
         text-align: center;
-        transition: transform 0.3s ease;
+        box-shadow: var(--shadow);
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
+        font-weight: 700;
+        color: #222;
         cursor: default;
+        user-select: none;
     }
 
-<<<<<<< Updated upstream
-    .stat-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-    }
-=======
         .stat-card:hover {
             transform: translateY(-8px);
-            box-shadow: 0 12px 28px rgba(0,0,0,0.12);
-        }
->>>>>>> Stashed changes
-
-    .stat-icon {
-        font-size: 2.8rem;
-        margin-bottom: 15px;
-    }
-
-    .stat-number {
-        font-size: 2.4rem;
-        font-weight: 700;
-        color: #34495e;
-    }
-
-    .stat-label {
-        font-size: 1rem;
-        color: #7f8c8d;
-        margin-top: 5px;
-    }
-
-    /* Alert Messages */
-    .alert-modern {
-        border-radius: 12px;
-        font-weight: 600;
-        font-size: 1rem;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 14px 20px;
-    }
-
-<<<<<<< Updated upstream
-    .form-floating {
-        margin-bottom: 1rem;
-    }
-
-    .form-floating .form-control,
-    .form-floating .form-select {
-        height: 60px;
-        border-radius: 10px;
-        border: 2px solid #e9ecef;
-        font-size: 1rem;
-        transition: all 0.3s ease;
-    }
-
-    .form-floating .form-control:focus,
-    .form-floating .form-select:focus {
-        border-color: #4facfe;
-        box-shadow: 0 0 0 0.2rem rgba(79, 172, 254, 0.25);
-    }
-
-=======
-        .alert-modern i {
-            font-size: 1.4rem;
+            box-shadow: 0 15px 30px rgba(0, 102, 255, 0.3);
         }
 
-    /* Buttons */
->>>>>>> Stashed changes
+        .stat-card i.stat-icon {
+            font-size: 2.6rem;
+            margin-bottom: 0.7rem;
+            color: var(--primary);
+        }
+
+        .stat-card .stat-number {
+            font-size: 2.6rem;
+            color: var(--primary);
+            letter-spacing: 1.2px;
+            margin-bottom: 0.3rem;
+            text-shadow: var(--text-shadow);
+        }
+
+        .stat-card .stat-label {
+            font-size: 1rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+    /* BUTTONS - btn-modern và biến thể */
     .btn-modern {
-        border-radius: 30px;
-        padding: 10px 25px;
-        font-weight: 600;
-        font-size: 1rem;
-        transition: all 0.3s ease;
-<<<<<<< Updated upstream
-        border: none;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .btn-modern::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-        transition: left 0.5s;
-    }
-
-    .btn-modern:hover::before {
-        left: 100%;
-    }
-
-    .btn-primary-modern {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-=======
+        border-radius: 14px;
+        padding: 14px 28px;
+        font-weight: 800;
+        font-size: 1.1rem;
         display: inline-flex;
         align-items: center;
-        gap: 8px;
->>>>>>> Stashed changes
+        gap: 10px;
+        box-shadow: var(--shadow);
+        transition: all 0.35s ease;
+        cursor: pointer;
+        user-select: none;
+        border: none;
+        text-decoration: none;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: white !important;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.3);
     }
 
+        .btn-modern i {
+            font-size: 1.3rem;
+        }
+
+    /* Success Button */
     .btn-success-modern {
-        background: #28a745;
-        color: white;
-        border: none;
+        background: var(--success-gradient);
+        box-shadow: 0 6px 12px rgba(40, 167, 69, 0.5);
     }
 
         .btn-success-modern:hover {
-            background: #218838;
-            box-shadow: 0 6px 15px rgba(40,167,69,0.5);
+            background: var(--success-hover);
+            box-shadow: 0 8px 24px rgba(30, 126, 52, 0.8);
+            transform: translateY(-3px);
         }
 
+        .btn-success-modern:active {
+            transform: translateY(1px);
+            box-shadow: 0 3px 8px rgba(30, 126, 52, 0.6);
+        }
+
+    /* Primary Button */
     .btn-primary-modern {
-        background: #0d6efd;
-        color: white;
-        border: none;
+        background: var(--primary-gradient);
+        box-shadow: 0 6px 12px rgba(0, 102, 255, 0.5);
     }
 
         .btn-primary-modern:hover {
-            background: #0b5ed7;
-            box-shadow: 0 6px 15px rgba(13,110,253,0.5);
+            background: var(--primary-hover);
+            box-shadow: 0 8px 24px rgba(0, 82, 204, 0.8);
+            transform: translateY(-3px);
         }
 
+        .btn-primary-modern:active {
+            transform: translateY(1px);
+            box-shadow: 0 3px 8px rgba(0, 82, 204, 0.6);
+        }
+
+    /* Secondary Button */
     .btn-secondary-modern {
         background: #6c757d;
-        color: white;
-        border: none;
+        background: linear-gradient(135deg, #7d868d, #6c757d);
+        box-shadow: 0 6px 12px rgba(108, 117, 125, 0.5);
+        color: white !important;
     }
 
         .btn-secondary-modern:hover {
             background: #5a6268;
-            box-shadow: 0 6px 15px rgba(108,117,125,0.5);
+            box-shadow: 0 8px 24px rgba(90, 98, 104, 0.8);
+            transform: translateY(-3px);
         }
 
-    /* Filter Section */
+        .btn-secondary-modern:active {
+            transform: translateY(1px);
+            box-shadow: 0 3px 8px rgba(90, 98, 104, 0.6);
+        }
+
+    /* NHÓM NÚT */
+    .action-buttons-group {
+        display: flex;
+        gap: 18px;
+        margin-bottom: 2.5rem;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+
+    /* FILTER SECTION */
     .filter-section {
         background: white;
-        padding: 25px 30px;
         border-radius: 20px;
-        box-shadow: 0 8px 24px rgba(0,0,0,0.07);
-        margin-bottom: 35px;
+        padding: 2rem 2.5rem;
+        box-shadow: var(--shadow);
+        margin-bottom: 3rem;
+        border: 1px solid #ddd;
     }
 
-    .filter-title {
-        font-size: 1.6rem;
-        font-weight: 700;
-        margin-bottom: 20px;
-        color: #0d6efd;
-    }
+        .filter-section .form-floating select {
+            height: 50px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #333;
+            border: 1.5px solid #bbb;
+            transition: border-color 0.3s ease;
+        }
 
-    .form-floating > select.form-select {
-        border-radius: 12px;
-        height: 45px;
-        font-size: 1rem;
-        padding: 8px 12px;
-    }
+            .filter-section .form-floating select:focus {
+                border-color: var(--primary);
+                box-shadow: 0 0 8px rgba(0, 102, 255, 0.4);
+                outline: none;
+            }
 
-    /* Table Section */
+    /* TABLE */
     .table-section {
         background: white;
         border-radius: 20px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-        padding: 20px;
+        padding: 2rem;
+        box-shadow: var(--shadow);
+        margin-bottom: 3rem;
+        border: 1px solid #ddd;
     }
 
-    .table-modern {
-        width: 100%;
+    .table {
         border-collapse: separate;
-        border-spacing: 0 10px;
-    }
-
-<<<<<<< Updated upstream
-    .table-modern thead th {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        padding: 1rem;
-        border: none;
-        position: relative;
-    }
-
-    .table-modern thead th:first-child {
-        border-top-left-radius: 10px;
-    }
-
-    .table-modern thead th:last-child {
-        border-top-right-radius: 10px;
-    }
-
-    .table-modern tbody td {
-        padding: 1rem;
-        border: none;
-        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-        vertical-align: middle;
-    }
-
-    .table-modern tbody tr {
-        transition: all 0.3s ease;
-    }
-
-    .table-modern tbody tr:hover {
-        background: rgba(79, 172, 254, 0.05);
-        transform: scale(1.01);
-    }
-
-    .flight-card {
-        background: white;
-        border-radius: 15px;
-        padding: 1.5rem;
-        margin-bottom: 1rem;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-        border-left: 4px solid #4facfe;
-        transition: all 0.3s ease;
-    }
-
-    .flight-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-    }
-
-    .status-badge {
-        padding: 0.5rem 1rem;
-        border-radius: 50px;
-        font-weight: 600;
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-
-    .status-active {
-        background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
-        color: white;
-    }
-
-    .status-delayed {
-        background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
-        color: white;
-    }
-
-    .status-cancelled {
-        background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
-        color: white;
-    }
-
-    .action-buttons {
-        display: flex;
-        gap: 0.5rem;
-        justify-content: center;
-    }
-
-    .btn-action {
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border: none;
-        font-size: 1rem;
-        transition: all 0.3s ease;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .btn-action::before {
-        content: '';
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 0;
-        height: 0;
-        background: rgba(255, 255, 255, 0.3);
-        border-radius: 50%;
-        transition: all 0.3s ease;
-        transform: translate(-50%, -50%);
-    }
-
-    .btn-action:hover::before {
+        border-spacing: 0 14px;
         width: 100%;
-        height: 100%;
     }
 
-    .btn-info-action {
-        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-        color: white;
-    }
-
-    .btn-warning-action {
-        background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
-        color: white;
-    }
-
-    .btn-danger-action {
-        background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
-        color: white;
-    }
-
-    .pagination-modern {
-        display: flex;
-        justify-content: center;
-        gap: 0.5rem;
-        margin-top: 2rem;
-    }
-
-    .pagination-modern .page-link {
-        border: none;
-        background: white;
-        color: #667eea;
-        padding: 0.75rem 1rem;
-        border-radius: 10px;
-        font-weight: 600;
-        transition: all 0.3s ease;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    }
-
-    .pagination-modern .page-item.active .page-link {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-    }
-
-    .pagination-modern .page-link:hover {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        transform: translateY(-2px);
-    }
-
-    .alert-modern {
-        border-radius: 15px;
-        padding: 1rem 1.5rem;
-        border: none;
-        margin-bottom: 1.5rem;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .alert-modern::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 4px;
-        height: 100%;
-        background: currentColor;
-    }
-=======
-        .table-modern thead tr th {
-            background: #0d6efd;
+        .table thead th {
+            background: var(--primary);
             color: white;
+            border: none;
+            text-align: center;
+            padding: 1.3rem 1rem;
+            border-top-left-radius: 14px;
+            border-top-right-radius: 14px;
             font-weight: 700;
             font-size: 1.05rem;
-            padding: 14px 18px;
-            border-radius: 12px 12px 0 0;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        .table tbody tr {
+            background: #fefefe;
+            transition: background 0.35s ease;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+            border-radius: 14px;
+            cursor: default;
+        }
+
+            .table tbody tr:hover {
+                background: #e7f0ff;
+            }
+
+        .table td {
+            padding: 1rem 1.2rem;
+            vertical-align: middle;
             text-align: center;
+            font-weight: 600;
+            color: #444;
+            border-radius: 14px;
         }
 
-        .table-modern tbody tr {
-            background: #f1f5fb;
-            border-radius: 12px;
-            transition: background-color 0.25s ease;
-        }
-
-            .table-modern tbody tr:hover {
-                background-color: #dbe9ff;
-            }
-
-            .table-modern tbody tr td {
-                padding: 14px 18px;
-                vertical-align: middle;
-                text-align: center;
-                font-weight: 600;
-                color: #34495e;
-            }
->>>>>>> Stashed changes
-
-    .flight-route {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-        font-weight: 600;
-        color: #2c3e50;
-    }
-
-    .airport-code {
-        font-size: 1.1rem;
-        font-weight: 700;
-    }
-
-    .flight-arrow {
-        font-size: 1.2rem;
-        color: #0d6efd;
-    }
-
-    .time-display {
-        font-weight: 600;
-        color: #34495e;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .time-label {
-        font-size: 0.85rem;
-        color: #7f8c8d;
-    }
-
-<<<<<<< Updated upstream
-    
-
-        .header-title {
-            font-size: 2rem;
-        }
-
-        .stats-cards {
-            grid-template-columns: repeat(2, 1fr);
-        }
-
-        .table-responsive {
-            border-radius: 15px;
-            overflow: hidden;
-        }
-=======
-    .price-display {
-        font-weight: 700;
-        font-size: 1.1rem;
-        color: #198754;
-    }
-
-    /* Status Badges */
+    /* STATUS BADGE */
     .status-badge {
-        padding: 6px 14px;
-        border-radius: 25px;
-        font-weight: 700;
-        font-size: 0.95rem;
-        text-transform: uppercase;
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-weight: 900;
         color: white;
+        font-size: 0.95rem;
         display: inline-block;
+        min-width: 100px;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        transition: box-shadow 0.3s ease, transform 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        cursor: default;
     }
+
+        .status-badge:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            transform: translateY(-2px);
+        }
 
     .status-active {
-        background-color: #0d6efd;
+        background: var(--primary-gradient);
     }
 
     .status-delayed {
-        background-color: #f0ad4e;
->>>>>>> Stashed changes
+        background: var(--warning-gradient);
+        color: #222;
     }
 
     .status-cancelled {
-        background-color: #dc3545;
+        background: var(--danger-gradient);
     }
 
-    /* Action Buttons */
-    .action-buttons {
-        display: flex;
-        justify-content: center;
-        gap: 12px;
-    }
-
-    .btn-action {
-        border: none;
-        background: none;
-        cursor: pointer;
-        font-size: 1.3rem;
-        padding: 6px 10px;
-        border-radius: 12px;
-        transition: background-color 0.3s ease;
+    /* ACTION BUTTONS TRONG BẢNG */
+    .action-buttons a.btn-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 1rem;
+        padding: 8px 18px;
+        border-radius: 14px;
+        font-weight: 700;
+        border: 1.5px solid transparent;
+        transition: all 0.35s ease;
+        text-decoration: none;
+        text-transform: uppercase;
+        letter-spacing: 1.1px;
     }
 
     .btn-info-action {
-        color: #0d6efd;
+        background: #e3f2ff;
+        color: var(--primary);
+        border-color: var(--primary);
+        box-shadow: 0 3px 12px rgba(13, 110, 253, 0.25);
     }
 
         .btn-info-action:hover {
-            background-color: rgba(13,110,253,0.1);
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 6px 20px rgba(13, 110, 253, 0.6);
         }
 
     .btn-warning-action {
-        color: #ffc107;
+        background: #fff8e1;
+        color: #856404;
+        border-color: var(--warning);
+        box-shadow: 0 3px 12px rgba(255, 193, 7, 0.25);
     }
 
         .btn-warning-action:hover {
-            background-color: rgba(255,193,7,0.2);
+            background: var(--warning-hover);
+            color: black;
+            box-shadow: 0 6px 20px rgba(255, 193, 7, 0.6);
         }
 
     .btn-danger-action {
-        color: #dc3545;
+        background: #fbeaea;
+        color: var(--danger);
+        border-color: var(--danger);
+        box-shadow: 0 3px 12px rgba(220, 53, 69, 0.25);
     }
 
         .btn-danger-action:hover {
-            background-color: rgba(220,53,69,0.1);
+            background: var(--danger-hover);
+            color: white;
+            box-shadow: 0 6px 20px rgba(220, 53, 69, 0.6);
         }
 
-    /* Pagination */
+    /* PHÂN TRANG */
     .pagination-modern {
-        list-style: none;
         display: flex;
         justify-content: center;
-        gap: 10px;
+        gap: 14px;
+        list-style: none;
         padding-left: 0;
-        margin-top: 30px;
+        margin: 2rem 0 1.5rem;
     }
 
-        .pagination-modern .page-item {
-            border-radius: 12px;
-            overflow: hidden;
-        }
-
         .pagination-modern .page-link {
-            display: block;
-            padding: 8px 14px;
-            color: #0d6efd;
-            font-weight: 600;
-            border: 1.8px solid #0d6efd;
-            border-radius: 12px;
+            padding: 12px 22px;
+            border-radius: 16px;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            font-weight: 800;
             text-decoration: none;
-            transition: background-color 0.3s ease, color 0.3s ease;
+            transition: 0.35s ease;
+            display: inline-block;
+            font-size: 1.1rem;
+            user-select: none;
+            letter-spacing: 1.3px;
         }
 
             .pagination-modern .page-link:hover {
-                background-color: #0d6efd;
+                background: var(--primary);
                 color: white;
+                box-shadow: 0 8px 20px rgba(0, 102, 255, 0.6);
             }
 
         .pagination-modern .active .page-link {
-            background-color: #0d6efd;
+            background: var(--primary);
             color: white;
             pointer-events: none;
+            box-shadow: 0 10px 28px rgba(0, 102, 255, 0.75);
         }
 
-    /* Chỉnh lại action buttons để có cả icon + chữ, dễ bấm */
-    .action-buttons a {
-        display: inline-flex;
+    /* ALERT */
+    .alert-modern {
+        border-radius: 14px;
+        padding: 1rem 1.5rem;
+        font-weight: 700;
+        box-shadow: var(--shadow);
+        display: flex;
         align-items: center;
-        gap: 6px;
-        padding: 6px 14px;
-        font-weight: 600;
-        font-size: 0.9rem;
-        border-radius: 8px;
-        transition: background-color 0.3s ease, color 0.3s ease;
-        text-decoration: none;
-        cursor: pointer;
+        gap: 1rem;
+        font-size: 1.05rem;
         user-select: none;
     }
 
-    .btn-info-action {
-        color: #0d6efd;
-        background-color: #e7f1ff;
-        border: 1.5px solid #0d6efd;
+    .alert-success {
+        background-color: #d1e7dd;
+        color: #0f5132;
+        border: 2px solid #198754;
     }
 
-        .btn-info-action:hover {
-            background-color: #0d6efd;
-            color: white;
-        }
-
-    .btn-warning-action {
-        color: #856404;
-        background-color: #fff3cd;
-        border: 1.5px solid #ffc107;
-    }
-
-        .btn-warning-action:hover {
-            background-color: #ffc107;
-            color: #212529;
-        }
-
-    .btn-danger-action {
-        color: #dc3545;
+    .alert-danger {
         background-color: #f8d7da;
-        border: 1.5px solid #dc3545;
+        color: #842029;
+        border: 2px solid #dc3545;
     }
 
-        .btn-danger-action:hover {
-            background-color: #dc3545;
-            color: white;
+    .alert-dismissible .btn-close {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        line-height: 1;
+        cursor: pointer;
+        color: inherit;
+        transition: color 0.3s ease;
+    }
+
+        .alert-dismissible .btn-close:hover {
+            color: var(--danger);
         }
 
-    /* Table style: bo góc tròn chỉ ở header & footer nếu có */
-    .table-modern thead tr th {
-        border-top-left-radius: 16px;
-        border-top-right-radius: 16px;
+    /* ICONS UTILS */
+    .me-1 {
+        margin-right: 0.25rem !important;
     }
 
-    .table-modern tbody tr:first-child td:first-child {
-        border-top-left-radius: 12px;
+    .me-2 {
+        margin-right: 0.5rem !important;
     }
 
-    .table-modern tbody tr:first-child td:last-child {
-        border-top-right-radius: 12px;
+    /* EXTRA TEXT COLORS */
+    .text-primary {
+        color: var(--primary) !important;
     }
 
-    .table-modern tbody tr:last-child td:first-child {
-        border-bottom-left-radius: 12px;
-    }
-
-    .table-modern tbody tr:last-child td:last-child {
-        border-bottom-right-radius: 12px;
-    }
-
-    /* Bóng đổ bảng thêm phần nhẹ nhàng */
-    .table-section {
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-    }
-
-    /* Hover nền bảng nhẹ nhàng hơn */
-    .table-modern tbody tr:hover {
-        background-color: #d6e4ff;
-    }
-
-    /* Pagination hiện đại hơn */
-    .pagination-modern .page-link {
-        padding: 10px 16px;
-        font-weight: 700;
-        border-width: 2px;
-        transition: all 0.25s ease;
-    }
-
-        .pagination-modern .page-link:hover {
-            background-color: #0d6efd;
-            color: white;
-            border-color: #0d6efd;
-            box-shadow: 0 4px 8px rgba(13, 110, 253, 0.3);
-        }
-
-    /* Pagination active */
-    .pagination-modern .active .page-link {
-        background-color: #0d6efd;
-        color: white;
-        pointer-events: none;
-        box-shadow: 0 6px 12px rgba(13, 110, 253, 0.5);
-    }
-
-    /* Font icon trong pagination đẹp hơn */
-    .pagination-modern .page-link i {
-        vertical-align: middle;
-    }
-
-    /* Ẩn các option value mặc định trong select cho sạch */
-    select.form-select option[value=""] {
-        color: #6c757d;
-    }
-
-    /* Tooltip hiển thị khi hover nút (title attribute) */
-    .action-buttons a[title]:hover::after {
-        content: attr(title);
-        position: absolute;
-        background: #0d6efd;
-        color: #fff;
-        padding: 4px 10px;
-        font-size: 0.8rem;
-        border-radius: 6px;
-        white-space: nowrap;
-        top: 120%;
-        left: 50%;
-        transform: translateX(-50%);
-        pointer-events: none;
-        opacity: 1;
-        transition: opacity 0.3s ease;
-        z-index: 10;
-    }
-
-    
 </style>
+
 
 
 <div class="flight-management">

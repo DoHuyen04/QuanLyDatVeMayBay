@@ -74,28 +74,39 @@
 <div class="change-password-container shadow-sm">
     <h2 class="change-password-header">Đổi mật khẩu</h2>
 
-    @if (ViewBag.ThongBao != null)
+    @if (TempData["Success"] != null)
     {
-        <div class="alert alert-success">@ViewBag.ThongBao</div>
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+        </div>
     }
 
     <form method="post" asp-action="DoiMatKhau" novalidate>
         <div class="mb-4">
             <label for="MatKhauCu" class="form-label">Mật khẩu cũ <span class="text-danger">*</span></label>
             <input type="password" id="MatKhauCu" class="form-control" asp-for="MatKhauCu" placeholder="Nhập mật khẩu hiện tại" />
-            <span asp-validation-for="MatKhauCu" class="validation-message"></span>
+            <span asp-validation-for="MatKhauCu" class="validation-message text-danger"></span>
         </div>
 
         <div class="mb-4">
             <label for="MatKhauMoi" class="form-label">Mật khẩu mới <span class="text-danger">*</span></label>
             <input type="password" id="MatKhauMoi" class="form-control" asp-for="MatKhauMoi" placeholder="Nhập mật khẩu mới" />
-            <span asp-validation-for="MatKhauMoi" class="validation-message"></span>
+            <span asp-validation-for="MatKhauMoi" class="validation-message text-danger"></span>
         </div>
 
         <div class="mb-4">
             <label for="XacNhanMatKhau" class="form-label">Xác nhận mật khẩu mới <span class="text-danger">*</span></label>
             <input type="password" id="XacNhanMatKhau" class="form-control" asp-for="XacNhanMatKhau" placeholder="Nhập lại mật khẩu mới" />
-            <span asp-validation-for="XacNhanMatKhau" class="validation-message"></span>
+            <span asp-validation-for="XacNhanMatKhau" class="validation-message text-danger"></span>
         </div>
 
         <div class="text-center">
@@ -106,4 +117,10 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        setTimeout(function () {
+            $('.alert-success').fadeOut('slow');
+        }, 4000);
+    </script>
 }
+

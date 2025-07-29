@@ -1,10 +1,6 @@
 {
   "Version": 1,
-<<<<<<< Updated upstream
-  "Hash": "ZQWkawuVbeUpg/f2h1XGkAeXjWnxszDDBMQ1sCxvYY0=",
-=======
-  "Hash": "U4pptFj/kA0k8bJ0N4JgNZJ8LLlck8UkQC6aCQ/tGig=",
->>>>>>> Stashed changes
+  "Hash": "g2riY9ZoYbIxxS5YQ7zj8lU9/GzO6NvXzcibhe0KpOY=",
   "Source": "QLDatVeMayBay",
   "BasePath": "_content/QLDatVeMayBay",
   "Mode": "Default",
@@ -1449,12 +1445,27 @@
       "OriginalItemSpec": "wwwroot\\favicon.ico"
     },
     {
-<<<<<<< Updated upstream
-      "Identity": "C:\\Users\\user\\OneDrive\\Tài liệu\\GitHub\\DoAn_QLDatVeMayBay\\QLDatVeMayBay\\wwwroot\\js\\site.js",
+      "Identity": "C:\\Users\\user\\OneDrive\\Tài liệu\\GitHub\\DoAn_QLDatVeMayBay\\QLDatVeMayBay\\wwwroot\\images.rar",
       "SourceId": "QLDatVeMayBay",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\Users\\user\\OneDrive\\Tài liệu\\GitHub\\DoAn_QLDatVeMayBay\\QLDatVeMayBay\\wwwroot\\",
-=======
+      "BasePath": "_content/QLDatVeMayBay",
+      "RelativePath": "images#[.{fingerprint}]?.rar",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "v96y05ru9p",
+      "Integrity": "Q7iM6mU1okl/1uf3yGxEkPPWNeTKw8Yi66hwRd5VZDw=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\images.rar"
+    },
+    {
       "Identity": "C:\\Users\\user\\OneDrive\\Tài liệu\\GitHub\\DoAn_QLDatVeMayBay\\QLDatVeMayBay\\wwwroot\\images\\admin-avatar.png",
       "SourceId": "QLDatVeMayBay",
       "SourceType": "Discovered",
@@ -1543,7 +1554,6 @@
       "SourceId": "QLDatVeMayBay",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\Users\\user\\OneDrive\\Tài liệu\\GitHub\\DoAn_QLDatVeMayBay\\QLDatVeMayBay\\wwwroot\\",
->>>>>>> Stashed changes
       "BasePath": "_content/QLDatVeMayBay",
       "RelativePath": "js/site#[.{fingerprint}]?.js",
       "AssetKind": "All",
@@ -2821,6 +2831,27 @@
       "OriginalItemSpec": "wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt"
     },
     {
+      "Identity": "C:\\Users\\user\\OneDrive\\Tài liệu\\GitHub\\DoAn_QLDatVeMayBay\\QLDatVeMayBay\\wwwroot\\NewFolder.rar",
+      "SourceId": "QLDatVeMayBay",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\user\\OneDrive\\Tài liệu\\GitHub\\DoAn_QLDatVeMayBay\\QLDatVeMayBay\\wwwroot\\",
+      "BasePath": "_content/QLDatVeMayBay",
+      "RelativePath": "NewFolder#[.{fingerprint}]?.rar",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "6y6atlfy70",
+      "Integrity": "Up3Umh6b2SDJ7V+KpJvh7j2ch82yMUHyr6nzQa6XkLM=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\NewFolder.rar"
+    },
+    {
       "Identity": "C:\\Users\\user\\OneDrive\\Tài liệu\\GitHub\\DoAn_QLDatVeMayBay\\QLDatVeMayBay\\wwwroot\\NewFolder\\acb.png",
       "SourceId": "QLDatVeMayBay",
       "SourceType": "Discovered",
@@ -3734,6 +3765,88 @@
       ]
     },
     {
+      "Route": "images.rar",
+      "AssetFile": "C:\\Users\\user\\OneDrive\\Tài liệu\\GitHub\\DoAn_QLDatVeMayBay\\QLDatVeMayBay\\wwwroot\\images.rar",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "16194388"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/octet-stream"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Q7iM6mU1okl/1uf3yGxEkPPWNeTKw8Yi66hwRd5VZDw=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sat, 19 Jul 2025 08:26:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-Q7iM6mU1okl/1uf3yGxEkPPWNeTKw8Yi66hwRd5VZDw="
+        }
+      ]
+    },
+    {
+      "Route": "images.v96y05ru9p.rar",
+      "AssetFile": "C:\\Users\\user\\OneDrive\\Tài liệu\\GitHub\\DoAn_QLDatVeMayBay\\QLDatVeMayBay\\wwwroot\\images.rar",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "16194388"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/octet-stream"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Q7iM6mU1okl/1uf3yGxEkPPWNeTKw8Yi66hwRd5VZDw=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sat, 19 Jul 2025 08:26:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "v96y05ru9p"
+        },
+        {
+          "Name": "label",
+          "Value": "images.rar"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-Q7iM6mU1okl/1uf3yGxEkPPWNeTKw8Yi66hwRd5VZDw="
+        }
+      ]
+    },
+    {
       "Route": "images/admin-avatar.png",
       "AssetFile": "C:\\Users\\user\\OneDrive\\Tài liệu\\GitHub\\DoAn_QLDatVeMayBay\\QLDatVeMayBay\\wwwroot\\images\\admin-avatar.png",
       "Selectors": [],
@@ -3756,7 +3869,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 06 Jul 2025 17:46:22 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3793,7 +3906,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 06 Jul 2025 17:46:22 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3838,7 +3951,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 18 Jul 2025 22:09:32 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3883,7 +3996,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 18 Jul 2025 22:09:32 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3920,7 +4033,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 18 Jul 2025 22:36:14 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -3957,7 +4070,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 18 Jul 2025 22:36:14 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4002,7 +4115,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 18 Jul 2025 22:27:37 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4039,7 +4152,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 18 Jul 2025 22:27:37 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -22024,6 +22137,88 @@
       ]
     },
     {
+      "Route": "NewFolder.6y6atlfy70.rar",
+      "AssetFile": "C:\\Users\\user\\OneDrive\\Tài liệu\\GitHub\\DoAn_QLDatVeMayBay\\QLDatVeMayBay\\wwwroot\\NewFolder.rar",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "408266"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/octet-stream"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Up3Umh6b2SDJ7V+KpJvh7j2ch82yMUHyr6nzQa6XkLM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sat, 19 Jul 2025 08:26:02 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "6y6atlfy70"
+        },
+        {
+          "Name": "label",
+          "Value": "NewFolder.rar"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-Up3Umh6b2SDJ7V+KpJvh7j2ch82yMUHyr6nzQa6XkLM="
+        }
+      ]
+    },
+    {
+      "Route": "NewFolder.rar",
+      "AssetFile": "C:\\Users\\user\\OneDrive\\Tài liệu\\GitHub\\DoAn_QLDatVeMayBay\\QLDatVeMayBay\\wwwroot\\NewFolder.rar",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "408266"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/octet-stream"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Up3Umh6b2SDJ7V+KpJvh7j2ch82yMUHyr6nzQa6XkLM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sat, 19 Jul 2025 08:26:02 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-Up3Umh6b2SDJ7V+KpJvh7j2ch82yMUHyr6nzQa6XkLM="
+        }
+      ]
+    },
+    {
       "Route": "NewFolder/acb.9t5o4ot0qo.png",
       "AssetFile": "C:\\Users\\user\\OneDrive\\Tài liệu\\GitHub\\DoAn_QLDatVeMayBay\\QLDatVeMayBay\\wwwroot\\NewFolder\\acb.png",
       "Selectors": [],
@@ -22046,7 +22241,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -22091,7 +22286,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -22128,7 +22323,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -22165,7 +22360,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -22210,7 +22405,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -22247,7 +22442,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -22292,7 +22487,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -22337,7 +22532,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -22374,7 +22569,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -22419,7 +22614,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -22456,7 +22651,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -22493,7 +22688,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -22538,7 +22733,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -22575,7 +22770,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -22620,7 +22815,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -22665,7 +22860,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -22702,7 +22897,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -22747,7 +22942,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -22784,7 +22979,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -22821,7 +23016,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -22866,7 +23061,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -22911,7 +23106,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -22948,7 +23143,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -22993,7 +23188,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -23030,7 +23225,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -23067,7 +23262,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -23112,7 +23307,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -23157,7 +23352,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -23194,7 +23389,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -23239,7 +23434,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -23278,11 +23473,7 @@
         },
         {
           "Name": "Last-Modified",
-<<<<<<< Updated upstream
-          "Value": "Tue, 15 Jul 2025 10:22:58 GMT"
-=======
-          "Value": "Fri, 18 Jul 2025 10:28:52 GMT"
->>>>>>> Stashed changes
+          "Value": "Mon, 21 Jul 2025 13:24:54 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -23335,11 +23526,7 @@
         },
         {
           "Name": "Last-Modified",
-<<<<<<< Updated upstream
-          "Value": "Tue, 15 Jul 2025 10:22:58 GMT"
-=======
-          "Value": "Fri, 18 Jul 2025 10:28:52 GMT"
->>>>>>> Stashed changes
+          "Value": "Mon, 21 Jul 2025 13:24:54 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -23376,11 +23563,7 @@
         },
         {
           "Name": "Last-Modified",
-<<<<<<< Updated upstream
-          "Value": "Tue, 15 Jul 2025 10:22:58 GMT"
-=======
-          "Value": "Fri, 18 Jul 2025 10:28:52 GMT"
->>>>>>> Stashed changes
+          "Value": "Mon, 21 Jul 2025 13:24:54 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -23427,11 +23610,7 @@
         },
         {
           "Name": "Last-Modified",
-<<<<<<< Updated upstream
-          "Value": "Tue, 15 Jul 2025 10:22:58 GMT"
-=======
-          "Value": "Fri, 18 Jul 2025 10:28:52 GMT"
->>>>>>> Stashed changes
+          "Value": "Mon, 21 Jul 2025 13:24:54 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -23492,11 +23671,7 @@
         },
         {
           "Name": "Last-Modified",
-<<<<<<< Updated upstream
-          "Value": "Tue, 15 Jul 2025 10:22:58 GMT"
-=======
-          "Value": "Fri, 18 Jul 2025 10:28:52 GMT"
->>>>>>> Stashed changes
+          "Value": "Mon, 21 Jul 2025 13:24:54 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -23541,11 +23716,7 @@
         },
         {
           "Name": "Last-Modified",
-<<<<<<< Updated upstream
-          "Value": "Tue, 15 Jul 2025 10:22:58 GMT"
-=======
-          "Value": "Fri, 18 Jul 2025 10:28:52 GMT"
->>>>>>> Stashed changes
+          "Value": "Mon, 21 Jul 2025 13:24:54 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -23600,11 +23771,7 @@
         },
         {
           "Name": "Last-Modified",
-<<<<<<< Updated upstream
-          "Value": "Tue, 15 Jul 2025 10:22:58 GMT"
-=======
-          "Value": "Fri, 18 Jul 2025 10:28:52 GMT"
->>>>>>> Stashed changes
+          "Value": "Mon, 21 Jul 2025 13:24:54 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -23665,11 +23832,7 @@
         },
         {
           "Name": "Last-Modified",
-<<<<<<< Updated upstream
-          "Value": "Tue, 15 Jul 2025 10:22:58 GMT"
-=======
-          "Value": "Fri, 18 Jul 2025 10:28:52 GMT"
->>>>>>> Stashed changes
+          "Value": "Mon, 21 Jul 2025 13:24:54 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -23714,11 +23877,7 @@
         },
         {
           "Name": "Last-Modified",
-<<<<<<< Updated upstream
-          "Value": "Tue, 15 Jul 2025 10:22:58 GMT"
-=======
-          "Value": "Fri, 18 Jul 2025 10:28:52 GMT"
->>>>>>> Stashed changes
+          "Value": "Mon, 21 Jul 2025 13:24:54 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -23773,11 +23932,7 @@
         },
         {
           "Name": "Last-Modified",
-<<<<<<< Updated upstream
-          "Value": "Tue, 15 Jul 2025 10:22:58 GMT"
-=======
-          "Value": "Fri, 18 Jul 2025 10:28:52 GMT"
->>>>>>> Stashed changes
+          "Value": "Mon, 21 Jul 2025 13:24:54 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -23830,11 +23985,7 @@
         },
         {
           "Name": "Last-Modified",
-<<<<<<< Updated upstream
-          "Value": "Tue, 15 Jul 2025 10:22:58 GMT"
-=======
-          "Value": "Fri, 18 Jul 2025 10:28:52 GMT"
->>>>>>> Stashed changes
+          "Value": "Mon, 21 Jul 2025 13:24:54 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -23871,11 +24022,7 @@
         },
         {
           "Name": "Last-Modified",
-<<<<<<< Updated upstream
-          "Value": "Tue, 15 Jul 2025 10:22:58 GMT"
-=======
-          "Value": "Fri, 18 Jul 2025 10:28:52 GMT"
->>>>>>> Stashed changes
+          "Value": "Mon, 21 Jul 2025 13:24:54 GMT"
         },
         {
           "Name": "Cache-Control",

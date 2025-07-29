@@ -6,7 +6,8 @@ using QLDatVeMayBay.Data;
 using System.Net;
 using System.Net.Mail;
 using System.Text;
-
+using System.Security.Claims;
+using System.Security.Cryptography;
 namespace QLDatVeMayBay.Controllers
 {
     [Authorize(Roles = "Admin")]
@@ -106,9 +107,7 @@ namespace QLDatVeMayBay.Controllers
 
             return View();
         }
-<<<<<<< Updated upstream
-        
-=======
+
         [HttpGet]
         public async Task<IActionResult> CaNhan()
         {
@@ -140,7 +139,15 @@ namespace QLDatVeMayBay.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CaNhan(ThongTinCaNhanViewModel model)
         {
-            if (!ModelState.IsValid) return View(model);
+            // Trim các trường string trước validate model
+            model.HoTen = model.HoTen?.Trim() ?? "";
+            model.Email = model.Email?.Trim() ?? "";
+            model.SoDienThoai = model.SoDienThoai?.Trim();
+            model.QuocTich = model.QuocTich?.Trim();
+            model.CCCD = model.CCCD?.Trim();
+
+            if (!ModelState.IsValid)
+                return View(model);
 
             var tenDangNhap = HttpContext.Session.GetString("TenDangNhap");
             if (string.IsNullOrEmpty(tenDangNhap))
@@ -149,11 +156,11 @@ namespace QLDatVeMayBay.Controllers
             var nguoiDung = await _context.NguoiDung.FirstOrDefaultAsync(u => u.TenDangNhap == tenDangNhap);
             if (nguoiDung == null) return NotFound();
 
-            // Kiểm tra trùng email
+            // Kiểm tra trùng email (bỏ qua chính user đang cập nhật)
             bool emailDaTonTai = await _context.NguoiDung.AnyAsync(u => u.Email == model.Email && u.TenDangNhap != tenDangNhap);
             if (emailDaTonTai)
             {
-                ModelState.AddModelError("Email", "Email đã được sử dụng bởi người dùng khác");
+                ModelState.AddModelError(nameof(model.Email), "Email đã được sử dụng bởi người dùng khác");
                 return View(model);
             }
 
@@ -163,7 +170,7 @@ namespace QLDatVeMayBay.Controllers
                 bool sdtDaTonTai = await _context.NguoiDung.AnyAsync(u => u.SoDienThoai == model.SoDienThoai && u.TenDangNhap != tenDangNhap);
                 if (sdtDaTonTai)
                 {
-                    ModelState.AddModelError("SoDienThoai", "Số điện thoại đã được sử dụng bởi người dùng khác");
+                    ModelState.AddModelError(nameof(model.SoDienThoai), "Số điện thoại đã được sử dụng bởi người dùng khác");
                     return View(model);
                 }
             }
@@ -174,18 +181,18 @@ namespace QLDatVeMayBay.Controllers
                 bool cccdDaTonTai = await _context.NguoiDung.AnyAsync(u => u.CCCD == model.CCCD && u.TenDangNhap != tenDangNhap);
                 if (cccdDaTonTai)
                 {
-                    ModelState.AddModelError("CCCD", "CCCD/CMND đã được sử dụng bởi người dùng khác");
+                    ModelState.AddModelError(nameof(model.CCCD), "CCCD/CMND đã được sử dụng bởi người dùng khác");
                     return View(model);
                 }
             }
 
             // Cập nhật thông tin
-            nguoiDung.HoTen = model.HoTen.Trim();
-            nguoiDung.Email = model.Email.Trim();
-            nguoiDung.SoDienThoai = model.SoDienThoai?.Trim();
+            nguoiDung.HoTen = model.HoTen;
+            nguoiDung.Email = model.Email;
+            nguoiDung.SoDienThoai = model.SoDienThoai;
             nguoiDung.GioiTinh = model.GioiTinh;
-            nguoiDung.QuocTich = model.QuocTich?.Trim();
-            nguoiDung.CCCD = model.CCCD?.Trim();
+            nguoiDung.QuocTich = model.QuocTich;
+            nguoiDung.CCCD = model.CCCD;
 
             _context.NguoiDung.Update(nguoiDung);
             await _context.SaveChangesAsync();
@@ -207,30 +214,54 @@ namespace QLDatVeMayBay.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DoiMatKhau(DoiMatKhauViewModel model)
         {
-            if (!ModelState.IsValid) return View(model);
+            if (!ModelState.IsValid)
+                return View(model);
 
             var tenDangNhap = HttpContext.Session.GetString("TenDangNhap");
             if (string.IsNullOrEmpty(tenDangNhap))
                 return RedirectToAction("DangNhap", "TaiKhoan");
 
             var taiKhoan = await _context.TaiKhoan.FindAsync(tenDangNhap);
-            if (taiKhoan == null) return NotFound();
+            if (taiKhoan == null)
+                return NotFound("Không tìm thấy tài khoản.");
 
-            // ✅ Kiểm tra mật khẩu cũ bằng BCrypt
-            if (!BCrypt.Net.BCrypt.Verify(model.MatKhauCu, taiKhoan.MatKhau))
+            // ✅ Băm mật khẩu cũ người dùng nhập rồi so sánh với mật khẩu trong DB
+            string matKhauCuHash = HashPassword(model.MatKhauCu);
+
+            if (taiKhoan.MatKhau != matKhauCuHash)
             {
-                ModelState.AddModelError("MatKhauCu", "❌ Mật khẩu hiện tại không đúng");
+                ModelState.AddModelError("MatKhauCu", "❌ Mật khẩu hiện tại không đúng.");
                 return View(model);
             }
 
-            // ✅ Cập nhật mật khẩu mới đã mã hóa
-            taiKhoan.MatKhau = BCrypt.Net.BCrypt.HashPassword(model.MatKhauMoi);
+            // ✅ Kiểm tra mật khẩu mới không trùng với mật khẩu cũ
+            string matKhauMoiHash = HashPassword(model.MatKhauMoi);
+            if (matKhauMoiHash == matKhauCuHash)
+            {
+                ModelState.AddModelError("MatKhauMoi", "❌ Mật khẩu mới không được trùng mật khẩu hiện tại.");
+                return View(model);
+            }
+
+            // ✅ Nếu mọi thứ hợp lệ → cập nhật mật khẩu mới (đã băm)
+            taiKhoan.MatKhau = matKhauMoiHash;
             _context.TaiKhoan.Update(taiKhoan);
             await _context.SaveChangesAsync();
 
             TempData["Success"] = "✅ Đổi mật khẩu thành công!";
             return RedirectToAction("DoiMatKhau");
         }
+
+        // ✅ Hàm băm SHA256
+        private string HashPassword(string password)
+        {
+            using var sha256 = SHA256.Create();
+            var bytes = Encoding.UTF8.GetBytes(password);
+            var hash = sha256.ComputeHash(bytes);
+            return Convert.ToBase64String(hash);
+        }
+
+      
+
 
         [HttpGet]
         public IActionResult DangXuat()
@@ -239,7 +270,5 @@ namespace QLDatVeMayBay.Controllers
             return RedirectToAction("Index", "Home");
         }
 
-
->>>>>>> Stashed changes
     }
 }

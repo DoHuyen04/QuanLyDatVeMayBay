@@ -3,6 +3,88 @@
   "ManifestType": "Build",
   "Endpoints": [
     {
+      "Route": "NewFolder.6y6atlfy70.rar",
+      "AssetFile": "NewFolder.rar",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "408266"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/octet-stream"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Up3Umh6b2SDJ7V+KpJvh7j2ch82yMUHyr6nzQa6XkLM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sat, 19 Jul 2025 08:26:02 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "6y6atlfy70"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-Up3Umh6b2SDJ7V+KpJvh7j2ch82yMUHyr6nzQa6XkLM="
+        },
+        {
+          "Name": "label",
+          "Value": "NewFolder.rar"
+        }
+      ]
+    },
+    {
+      "Route": "NewFolder.rar",
+      "AssetFile": "NewFolder.rar",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "408266"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/octet-stream"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Up3Umh6b2SDJ7V+KpJvh7j2ch82yMUHyr6nzQa6XkLM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sat, 19 Jul 2025 08:26:02 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-Up3Umh6b2SDJ7V+KpJvh7j2ch82yMUHyr6nzQa6XkLM="
+        }
+      ]
+    },
+    {
       "Route": "NewFolder/acb.9t5o4ot0qo.png",
       "AssetFile": "NewFolder/acb.png",
       "Selectors": [],
@@ -29,7 +111,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -74,7 +156,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -111,7 +193,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -148,7 +230,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -193,7 +275,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -230,7 +312,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -275,7 +357,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -320,7 +402,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -357,7 +439,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -402,7 +484,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -439,7 +521,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -476,7 +558,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -521,7 +603,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -558,7 +640,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -603,7 +685,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -648,7 +730,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -685,7 +767,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -730,7 +812,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -767,7 +849,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -804,7 +886,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -849,7 +931,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -894,7 +976,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -931,7 +1013,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -976,7 +1058,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -1013,7 +1095,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -1050,7 +1132,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -1095,7 +1177,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -1140,7 +1222,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -1177,7 +1259,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -1222,7 +1304,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 16 Jul 2025 16:13:58 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -1273,11 +1355,7 @@
         },
         {
           "Name": "Last-Modified",
-<<<<<<< Updated upstream
-          "Value": "Tue, 15 Jul 2025 10:22:58 GMT"
-=======
-          "Value": "Fri, 18 Jul 2025 10:28:52 GMT"
->>>>>>> Stashed changes
+          "Value": "Mon, 21 Jul 2025 13:24:54 GMT"
         },
         {
           "Name": "Vary",
@@ -1326,11 +1404,7 @@
         },
         {
           "Name": "Last-Modified",
-<<<<<<< Updated upstream
-          "Value": "Tue, 15 Jul 2025 10:22:58 GMT"
-=======
-          "Value": "Fri, 18 Jul 2025 10:28:52 GMT"
->>>>>>> Stashed changes
+          "Value": "Mon, 21 Jul 2025 13:24:54 GMT"
         }
       ],
       "EndpointProperties": [
@@ -1379,11 +1453,7 @@
         },
         {
           "Name": "Last-Modified",
-<<<<<<< Updated upstream
-          "Value": "Tue, 15 Jul 2025 10:22:58 GMT"
-=======
-          "Value": "Fri, 18 Jul 2025 10:28:52 GMT"
->>>>>>> Stashed changes
+          "Value": "Mon, 21 Jul 2025 13:24:54 GMT"
         },
         {
           "Name": "Vary",
@@ -1446,11 +1516,7 @@
         },
         {
           "Name": "Last-Modified",
-<<<<<<< Updated upstream
-          "Value": "Tue, 15 Jul 2025 10:22:58 GMT"
-=======
-          "Value": "Fri, 18 Jul 2025 10:28:52 GMT"
->>>>>>> Stashed changes
+          "Value": "Mon, 21 Jul 2025 13:24:54 GMT"
         },
         {
           "Name": "Vary",
@@ -1491,11 +1557,7 @@
         },
         {
           "Name": "Last-Modified",
-<<<<<<< Updated upstream
-          "Value": "Tue, 15 Jul 2025 10:22:58 GMT"
-=======
-          "Value": "Fri, 18 Jul 2025 10:28:52 GMT"
->>>>>>> Stashed changes
+          "Value": "Mon, 21 Jul 2025 13:24:54 GMT"
         }
       ],
       "EndpointProperties": [
@@ -1536,11 +1598,7 @@
         },
         {
           "Name": "Last-Modified",
-<<<<<<< Updated upstream
-          "Value": "Tue, 15 Jul 2025 10:22:58 GMT"
-=======
-          "Value": "Fri, 18 Jul 2025 10:28:52 GMT"
->>>>>>> Stashed changes
+          "Value": "Mon, 21 Jul 2025 13:24:54 GMT"
         },
         {
           "Name": "Vary",
@@ -2151,6 +2209,88 @@
       ]
     },
     {
+      "Route": "images.rar",
+      "AssetFile": "images.rar",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "16194388"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/octet-stream"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Q7iM6mU1okl/1uf3yGxEkPPWNeTKw8Yi66hwRd5VZDw=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sat, 19 Jul 2025 08:26:10 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-Q7iM6mU1okl/1uf3yGxEkPPWNeTKw8Yi66hwRd5VZDw="
+        }
+      ]
+    },
+    {
+      "Route": "images.v96y05ru9p.rar",
+      "AssetFile": "images.rar",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "16194388"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/octet-stream"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Q7iM6mU1okl/1uf3yGxEkPPWNeTKw8Yi66hwRd5VZDw=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sat, 19 Jul 2025 08:26:10 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "v96y05ru9p"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-Q7iM6mU1okl/1uf3yGxEkPPWNeTKw8Yi66hwRd5VZDw="
+        },
+        {
+          "Name": "label",
+          "Value": "images.rar"
+        }
+      ]
+    },
+    {
       "Route": "images/NenTimKiem.bqyasl27kl.jpg",
       "AssetFile": "images/NenTimKiem.jpg",
       "Selectors": [],
@@ -2177,7 +2317,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 18 Jul 2025 22:09:32 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -2222,7 +2362,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 18 Jul 2025 22:09:32 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -2259,7 +2399,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 18 Jul 2025 22:36:14 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -2296,7 +2436,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 18 Jul 2025 22:36:14 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -2341,7 +2481,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 18 Jul 2025 22:27:37 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -2378,7 +2518,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 18 Jul 2025 22:27:37 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -2423,7 +2563,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 06 Jul 2025 17:46:22 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [
@@ -2460,7 +2600,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Sun, 06 Jul 2025 17:46:22 GMT"
+          "Value": "Sat, 19 Jul 2025 05:20:43 GMT"
         }
       ],
       "EndpointProperties": [

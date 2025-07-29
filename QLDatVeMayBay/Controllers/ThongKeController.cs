@@ -8,31 +8,33 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using OfficeOpenXml;
+using OfficeOpenXml.Style;
 using QLDatVeMayBay.Data;
 using QLDatVeMayBay.Models;
+using QLDatVeMayBay.Services;
 using System.Net;
 using System.Net.Mail;
 using System.Text;
 using System.Text.Json;
 
-<<<<<<< Updated upstream
-=======
 
 
->>>>>>> Stashed changes
+
 namespace QLDatVeMayBay.Controllers
 {
     [Authorize(Roles = "Admin")]
     public class ThongKeController : Controller
     {
         private readonly QLDatVeMayBayContext _context;
+        private readonly EmailSettings _emailSettings;
 
-        public ThongKeController(QLDatVeMayBayContext context)
+        public ThongKeController(QLDatVeMayBayContext context, IOptions<EmailSettings> emailSettings)
         {
             _context = context;
+            _emailSettings = emailSettings.Value;
         }
-
         public async Task<IActionResult> Index(DateTime? tuNgay, DateTime? denNgay, string trangThai, string hangHK)
         {
             tuNgay ??= DateTime.Now.AddMonths(-1);
@@ -216,14 +218,13 @@ namespace QLDatVeMayBay.Controllers
 
         public IActionResult XuatExcel(DateTime? tuNgay, DateTime? denNgay)
         {
-            ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial;
-
+            ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
 
             var fromDate = tuNgay ?? new DateTime(DateTime.Today.Year, 1, 1);
             var toDate = denNgay?.AddDays(1).AddTicks(-1) ?? DateTime.Today.AddDays(1).AddTicks(-1);
 
             var chiTiet = _context.ThanhToan
-                .Where(t => t.ThoiGianGiaoDich >= fromDate && t.ThoiGianGiaoDich <= toDate && t.TrangThaiThanhToan == "Đã thanh toán")
+                .Where(t => t.ThoiGianGiaoDich >= fromDate && t.ThoiGianGiaoDich <= toDate && t.TrangThaiThanhToan == "Thanh cong")
                 .ToList()
                 .GroupBy(t => new { t.ThoiGianGiaoDich.Year, t.ThoiGianGiaoDich.Month })
                 .Select(g => new
@@ -231,47 +232,92 @@ namespace QLDatVeMayBay.Controllers
                     Thang = $"{g.Key.Month:D2}/{g.Key.Year}",
                     DoanhThu = g.Sum(t => t.SoTien),
                     SoVe = _context.VeMayBay.Count(v => v.ThoiGianDat.Year == g.Key.Year && v.ThoiGianDat.Month == g.Key.Month),
-                    NguoiDungMoi = _context.TaiKhoan.Count(t => t.NgayTao.HasValue && t.NgayTao.Value.Year == g.Key.Year && t.NgayTao.Value.Month == g.Key.Month && t.TrangThaiTK == "Hoạt động")
+                    NguoiDungMoi = _context.TaiKhoan.Count(t => t.NgayTao.HasValue && t.NgayTao.Value.Year == g.Key.Year && t.NgayTao.Value.Month == g.Key.Month && t.TrangThaiTK == "HoatDong")
                 })
                 .ToList();
 
             using var package = new ExcelPackage();
             var worksheet = package.Workbook.Worksheets.Add("ThongKe");
 
-            // Load dữ liệu vào worksheet, có header
-            worksheet.Cells.LoadFromCollection(chiTiet, true);
+            // Tiêu đề lớn gộp từ A1 đến D1
+            worksheet.Cells["A1:D1"].Merge = true;
+            worksheet.Cells["A1"].Value = "BÁO CÁO DOANH THU THEO THÁNG";
+            worksheet.Cells["A1"].Style.Font.Bold = true;
+            worksheet.Cells["A1"].Style.Font.Size = 16;
+            worksheet.Cells["A1"].Style.HorizontalAlignment = OfficeOpenXml.Style.ExcelHorizontalAlignment.Center;
+            worksheet.Cells["A1"].Style.VerticalAlignment = OfficeOpenXml.Style.ExcelVerticalAlignment.Center;
 
-            int totalRows = chiTiet.Count + 1; // +1 vì có header
-            int totalCols = 4; // Số cột dữ liệu
+            // Header ở dòng 3
+            var headers = new[] { "Tháng", "Doanh thu", "Số vé đã đặt", "Người dùng mới" };
+            for (int i = 0; i < headers.Length; i++)
+            {
+                worksheet.Cells[3, i + 1].Value = headers[i];
+            }
+
+            // Ghi dữ liệu bắt đầu từ dòng 4 nếu có dữ liệu
+            if (chiTiet.Count > 0)
+            {
+                for (int i = 0; i < chiTiet.Count; i++)
+                {
+                    worksheet.Cells[i + 4, 1].Value = chiTiet[i].Thang;
+                    worksheet.Cells[i + 4, 2].Value = chiTiet[i].DoanhThu;
+                    worksheet.Cells[i + 4, 3].Value = chiTiet[i].SoVe;
+                    worksheet.Cells[i + 4, 4].Value = chiTiet[i].NguoiDungMoi;
+                }
+            }
+            else
+            {
+                // Không có dữ liệu thì ghi dòng thông báo
+                worksheet.Cells["A4:D4"].Merge = true;
+                worksheet.Cells["A4"].Value = "Không có dữ liệu trong khoảng thời gian này";
+                worksheet.Cells["A4"].Style.HorizontalAlignment = OfficeOpenXml.Style.ExcelHorizontalAlignment.Center;
+                worksheet.Cells["A4"].Style.Font.Italic = true;
+            }
+
+            int totalRows = chiTiet.Count > 0 ? chiTiet.Count + 3 : 4;
+            int totalCols = 4;
 
             // Định dạng header
-            using (var headerRange = worksheet.Cells[1, 1, 1, totalCols])
+            using (var headerRange = worksheet.Cells[3, 1, 3, totalCols])
             {
                 headerRange.Style.Font.Bold = true;
                 headerRange.Style.Fill.PatternType = OfficeOpenXml.Style.ExcelFillStyle.Solid;
-                headerRange.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightBlue);
+                headerRange.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightSteelBlue);
                 headerRange.Style.HorizontalAlignment = OfficeOpenXml.Style.ExcelHorizontalAlignment.Center;
                 headerRange.Style.VerticalAlignment = OfficeOpenXml.Style.ExcelVerticalAlignment.Center;
+                headerRange.Style.Border.BorderAround(OfficeOpenXml.Style.ExcelBorderStyle.Thin);
             }
 
-            // Căn chỉnh dữ liệu cột Tháng căn giữa
-            worksheet.Cells[2, 1, totalRows, 1].Style.HorizontalAlignment = OfficeOpenXml.Style.ExcelHorizontalAlignment.Center;
+            // Định dạng border toàn bảng dữ liệu (bao gồm header và dữ liệu hoặc dòng thông báo)
+            using (var dataRange = worksheet.Cells[3, 1, totalRows, totalCols])
+            {
+                dataRange.Style.Border.Top.Style = OfficeOpenXml.Style.ExcelBorderStyle.Thin;
+                dataRange.Style.Border.Bottom.Style = OfficeOpenXml.Style.ExcelBorderStyle.Thin;
+                dataRange.Style.Border.Left.Style = OfficeOpenXml.Style.ExcelBorderStyle.Thin;
+                dataRange.Style.Border.Right.Style = OfficeOpenXml.Style.ExcelBorderStyle.Thin;
+            }
 
-            // Căn chỉnh số liệu cột Doanh Thu, Đã đặt, Người dùng mới căn phải
-            worksheet.Cells[2, 2, totalRows, 4].Style.HorizontalAlignment = OfficeOpenXml.Style.ExcelHorizontalAlignment.Right;
+            if (chiTiet.Count > 0)
+            {
+                // Căn giữa cột Tháng
+                worksheet.Cells[4, 1, totalRows, 1].Style.HorizontalAlignment = OfficeOpenXml.Style.ExcelHorizontalAlignment.Center;
 
-            // Định dạng tiền tệ cho cột DoanhThu (cột 2)
-            worksheet.Cells[2, 2, totalRows, 2].Style.Numberformat.Format = "#,##0 ₫";
+                // Định dạng tiền tệ cho cột Doanh thu
+                worksheet.Cells[4, 2, totalRows, 2].Style.Numberformat.Format = "#,##0 ₫";
 
-            // Tự động điều chỉnh độ rộng cột theo dữ liệu
+                // Căn phải các cột số liệu Doanh thu, Số vé, Người dùng mới
+                worksheet.Cells[4, 2, totalRows, 4].Style.HorizontalAlignment = OfficeOpenXml.Style.ExcelHorizontalAlignment.Right;
+            }
+
+            // AutoFit cột và bật AutoFilter cho vùng dữ liệu
+            worksheet.Cells[3, 1, totalRows, totalCols].AutoFilter = true;
             worksheet.Cells[worksheet.Dimension.Address].AutoFitColumns();
-
-            // Thêm AutoFilter cho vùng dữ liệu (bao gồm header)
-            worksheet.Cells[1, 1, totalRows, totalCols].AutoFilter = true;
 
             var bytes = package.GetAsByteArray();
             return File(bytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "ThongKe.xlsx");
         }
+
+
 
         public IActionResult XuatPDF(DateTime? tuNgay, DateTime? denNgay)
         {
@@ -343,5 +389,138 @@ namespace QLDatVeMayBay.Controllers
 
             return Ok("Đã gửi báo cáo qua email.");
         }
+        [HttpPost]
+        public async Task<IActionResult> GuiExcelQuaEmail(string email, DateTime? tuNgay, DateTime? denNgay)
+        {
+            if (string.IsNullOrWhiteSpace(email))
+            {
+                TempData["ErrorMessage"] = "Email không hợp lệ.";
+                return RedirectToAction("ThongKe");
+            }
+
+            ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
+
+            var fromDate = tuNgay ?? new DateTime(DateTime.Today.Year, 1, 1);
+            var toDate = denNgay?.AddDays(1).AddTicks(-1) ?? DateTime.Today.AddDays(1).AddTicks(-1);
+
+            var chiTiet = _context.ThanhToan
+                .Where(t => t.ThoiGianGiaoDich >= fromDate && t.ThoiGianGiaoDich <= toDate && t.TrangThaiThanhToan == "Thanh cong")
+                .ToList()
+                .GroupBy(t => new { t.ThoiGianGiaoDich.Year, t.ThoiGianGiaoDich.Month })
+                .Select(g => new
+                {
+                    Thang = $"{g.Key.Month:D2}/{g.Key.Year}",
+                    DoanhThu = g.Sum(t => t.SoTien),
+                    SoVe = _context.VeMayBay.Count(v => v.ThoiGianDat.Year == g.Key.Year && v.ThoiGianDat.Month == g.Key.Month),
+                    NguoiDungMoi = _context.TaiKhoan.Count(t => t.NgayTao.HasValue && t.NgayTao.Value.Year == g.Key.Year && t.NgayTao.Value.Month == g.Key.Month && t.TrangThaiTK == "HoatDong")
+                })
+                .ToList();
+
+            using var package = new ExcelPackage();
+            var worksheet = package.Workbook.Worksheets.Add("ThongKe");
+
+            worksheet.Cells["A1:D1"].Merge = true;
+            worksheet.Cells["A1"].Value = "BÁO CÁO DOANH THU THEO THÁNG";
+            worksheet.Cells["A1"].Style.Font.Bold = true;
+            worksheet.Cells["A1"].Style.Font.Size = 16;
+            worksheet.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+            worksheet.Cells["A1"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+
+            var headers = new[] { "Tháng", "Doanh thu", "Số vé đã đặt", "Người dùng mới" };
+            for (int i = 0; i < headers.Length; i++)
+            {
+                worksheet.Cells[3, i + 1].Value = headers[i];
+            }
+
+            if (chiTiet.Count > 0)
+            {
+                for (int i = 0; i < chiTiet.Count; i++)
+                {
+                    worksheet.Cells[i + 4, 1].Value = chiTiet[i].Thang;
+                    worksheet.Cells[i + 4, 2].Value = chiTiet[i].DoanhThu;
+                    worksheet.Cells[i + 4, 3].Value = chiTiet[i].SoVe;
+                    worksheet.Cells[i + 4, 4].Value = chiTiet[i].NguoiDungMoi;
+                }
+            }
+            else
+            {
+                worksheet.Cells["A4:D4"].Merge = true;
+                worksheet.Cells["A4"].Value = "Không có dữ liệu trong khoảng thời gian này";
+                worksheet.Cells["A4"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                worksheet.Cells["A4"].Style.Font.Italic = true;
+            }
+
+            int totalRows = chiTiet.Count > 0 ? chiTiet.Count + 3 : 4;
+            int totalCols = 4;
+
+            using (var headerRange = worksheet.Cells[3, 1, 3, totalCols])
+            {
+                headerRange.Style.Font.Bold = true;
+                headerRange.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                headerRange.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightSteelBlue);
+                headerRange.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                headerRange.Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                headerRange.Style.Border.BorderAround(ExcelBorderStyle.Thin);
+            }
+
+            using (var dataRange = worksheet.Cells[3, 1, totalRows, totalCols])
+            {
+                dataRange.Style.Border.Top.Style = ExcelBorderStyle.Thin;
+                dataRange.Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+                dataRange.Style.Border.Left.Style = ExcelBorderStyle.Thin;
+                dataRange.Style.Border.Right.Style = ExcelBorderStyle.Thin;
+            }
+
+            if (chiTiet.Count > 0)
+            {
+                worksheet.Cells[4, 1, totalRows, 1].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                worksheet.Cells[4, 2, totalRows, 2].Style.Numberformat.Format = "#,##0 ₫";
+                worksheet.Cells[4, 2, totalRows, 4].Style.HorizontalAlignment = ExcelHorizontalAlignment.Right;
+            }
+
+            worksheet.Cells[3, 1, totalRows, totalCols].AutoFilter = true;
+            worksheet.Cells[worksheet.Dimension.Address].AutoFitColumns();
+
+            var bytes = package.GetAsByteArray();
+
+            // Gửi email
+            using var smtp = new SmtpClient(_emailSettings.SmtpServer)
+            {
+                Port = _emailSettings.Port,
+                Credentials = new NetworkCredential(_emailSettings.Username, _emailSettings.Password),
+                EnableSsl = true
+            };
+
+            var mail = new MailMessage(_emailSettings.SenderEmail, email)
+            {
+                Subject = "📈 Báo cáo doanh thu hệ thống đặt vé máy bay",
+                Body = $@"
+Xin chào,
+
+📊 Báo cáo doanh thu theo tháng đã được đính kèm trong tệp Excel.
+
+🗓 Thời gian thống kê: {fromDate:dd/MM/yyyy} - {toDate:dd/MM/yyyy}
+
+📎 Vui lòng mở tệp Excel để xem chi tiết về:
+- Doanh thu
+- Số vé đã đặt
+- Số người dùng mới theo từng tháng
+
+Trân trọng,
+{_emailSettings.SenderName}
+",
+                IsBodyHtml = false
+            };
+
+            mail.Attachments.Add(new Attachment(new MemoryStream(bytes), "ThongKe.xlsx"));
+
+            await smtp.SendMailAsync(mail);
+
+            TempData["SuccessMessage"] = "✅ Đã gửi báo cáo Excel đến: " + email;
+            return RedirectToAction("Index");
+        }
+
+
     }
 }
+

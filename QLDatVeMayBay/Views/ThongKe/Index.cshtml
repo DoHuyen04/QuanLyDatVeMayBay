@@ -43,6 +43,20 @@
 
 <div class="container-fluid">
     <h2 class="mb-4">📊 Thống kê tổng quan</h2>
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+            ❌ @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
 
     <!-- Form lọc -->
     <form method="get" class="row g-3 mb-4">
@@ -83,8 +97,11 @@
     <!-- Action Buttons -->
     <div class="d-flex justify-content-end mb-3 gap-2">
         <a href="@Url.Action("XuatExcel", new { tuNgay = ViewData["TuNgay"], denNgay = ViewData["DenNgay"], trangThai = ViewData["TrangThai"], hangHK = ViewData["HangHK"] })" class="btn btn-primary">📥 Xuất Excel</a>
-        <a href="@Url.Action("XuatPDF", new { tuNgay = ViewData["TuNgay"], denNgay = ViewData["DenNgay"], trangThai = ViewData["TrangThai"], hangHK = ViewData["HangHK"] })" class="btn btn-danger">📄 Xuất PDF</a>
-        <a href="@Url.Action("GuiBaoCaoQuaEmail", new { tuNgay = ViewData["TuNgay"], denNgay = ViewData["DenNgay"], trangThai = ViewData["TrangThai"], hangHK = ViewData["HangHK"], email = "admin@example.com" })" class="btn btn-outline-secondary">📧 Gửi Email</a>
+        
+        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#emailModal">
+            📧 Gửi Excel qua Email
+        </button>
+
     </div>
 
     <!-- Thống kê tổng quan -->
@@ -236,7 +253,7 @@
         // Biểu đồ Doanh thu theo tháng
         const dataDoanhThu = @Html.Raw(ViewData["DataDoanhThuTheoThang"]);
         new Chart(document.getElementById("chartDoanhThu"), {
-            type: 'line',
+            type: 'bar',
             data: {
                 labels: dataDoanhThu.map(x => x.Thang),
                 datasets: [{
@@ -347,3 +364,28 @@
         });
     </script>
 }
+<!-- Modal nhập email -->
+<div class="modal fade" id="emailModal" tabindex="-1" aria-labelledby="emailModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-action="GuiExcelQuaEmail" method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="emailModalLabel">📧 Nhập email nhận báo cáo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="tuNgay" value="@ViewData["TuNgay"]" />
+                    <input type="hidden" name="denNgay" value="@ViewData["DenNgay"]" />
+                    <input type="hidden" name="trangThai" value="@ViewData["TrangThai"]" />
+                    <input type="hidden" name="hangHK" value="@ViewData["HangHK"]" />
+                    <label for="email">Email</label>
+                    <input type="email" name="email" class="form-control" required placeholder="admin@example.com" />
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">📤 Gửi</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">❌ Hủy</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
